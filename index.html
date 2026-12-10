@@ -105,6 +105,7 @@
 
   /* ---------- Phone ---------- */
   .phone {
+    container-type: inline-size;
     width: 390px; height: min(812px, calc(100vh - 32px)); border-radius: 52px; background: #0B0F0D; padding: 12px;
     box-shadow: 0 40px 80px -30px rgba(15,26,20,0.45), 0 0 0 1px rgba(255,255,255,0.04) inset;
   }
@@ -118,7 +119,8 @@
   }
   .statusbar.dark { color: #fff; background: var(--ink); }
   .statusbar .icons { display: flex; gap: 6px; align-items: center; }
-  .statusbar .icons span { display: block; background: currentColor; border-radius: 2px; }
+  .statusbar .icons svg { fill: currentColor; display: block; }
+  .sb-time { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
   .view { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; position: relative; }
   .view::-webkit-scrollbar { display: none; }
   .view-enter { animation: viewIn 260ms var(--ease-out); }
@@ -411,6 +413,140 @@
   .guide h1 { font-size: 56px; }
   .guide h1 em { font-style: normal; color: var(--bg); -webkit-text-stroke: 1.5px var(--ink); }
 
+
+  /* ---------- App shell: sidebar + browser bar (desktop) ---------- */
+  .app { flex: 1; min-height: 0; display: flex; }
+  .app .view { flex: 1; min-width: 0; }
+  .browserbar { display: none; flex: none; height: 44px; align-items: center; gap: 14px; padding: 0 16px; background: #151A17; border-bottom: 1px solid #222925; }
+  .browserbar .dots { display: flex; gap: 7px; }
+  .browserbar .dots i { width: 12px; height: 12px; border-radius: 50%; background: #FF5F57; }
+  .browserbar .dots i:nth-child(2) { background: #FEBC2E; }
+  .browserbar .dots i:nth-child(3) { background: #28C840; }
+  .browserbar .url { flex: 1; max-width: 520px; margin: 0 auto; height: 28px; border-radius: 8px; background: #0B0E0C; color: #9AA59F; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 7px; }
+  .side { display: none; flex: none; width: 264px; flex-direction: column; gap: 22px; padding: 26px 18px; border-right: 1px solid #1C221F; background: #0E1210; }
+  .side-brand { font-family: var(--display); font-weight: 800; font-size: 26px; text-transform: uppercase; color: #fff; display: flex; align-items: center; gap: 10px; }
+  .side-brand i { width: 28px; height: 28px; border-radius: 9px; background: var(--lime); display: grid; place-items: center; }
+  .side-team { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; display: grid; gap: 3px; }
+  .side-team b { color: #fff; font-size: 14px; }
+  .side-team span { color: var(--muted); font-size: 12px; }
+  .side-nav { display: grid; gap: 4px; }
+  .side-nav button { text-align: left; padding: 12px 12px; border-radius: 12px; color: var(--ink-2); font-weight: 600; font-size: 14px; display: flex; justify-content: space-between; align-items: center; transition: background-color 160ms ease, color 160ms ease, transform 140ms var(--ease-out); }
+  .side-nav button[aria-current="page"] { background: #1C221F; color: #fff; box-shadow: inset 3px 0 0 var(--lime); }
+  @media (hover: hover) and (pointer: fine) { .side-nav button:hover { background: #151A17; color: #fff; } }
+  .side-foot { margin-top: auto; display: grid; gap: 8px; }
+  .side-foot small { color: var(--muted); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .side .role-switch { display: grid; width: 100%; }
+  .side .role-switch button { min-width: 0; padding: 9px 8px; font-size: 13px; }
+
+  /* ---------- Device switch (guide) ---------- */
+  .device-switch { display: inline-flex; gap: 6px; margin-bottom: 14px; }
+  .device-switch button { padding: 8px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--ink-2); border: 1.5px solid #C9D1C6; transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 140ms var(--ease-out); }
+  .device-switch button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--lime); }
+  .page[data-device="tablet"] .phone { width: 1180px; height: 820px; border-radius: 42px; padding: 16px; }
+  .page[data-device="tablet"] .screen { border-radius: 28px; }
+  .page[data-device="desktop"] .phone { width: 1440px; height: 900px; border-radius: 14px; padding: 0; background: #222825; }
+  .page[data-device="desktop"] .screen { border-radius: 14px; }
+  .page[data-device="desktop"] .statusbar { display: none; }
+  .page[data-device="desktop"] .browserbar { display: flex; }
+  .page:not([data-device="phone"]) { grid-template-columns: 300px auto; gap: 36px; }
+  .page:not([data-device="phone"]) .guide h1 { font-size: 46px; }
+  .page:not([data-device="phone"]) .guide p.lede { font-size: 14px; }
+  .page:not([data-device="phone"]) .steps li { font-size: 13px; padding: 10px 12px; }
+  .phone-wrap.scaled { width: calc(var(--w) * var(--s) * 1px); height: calc(var(--h) * var(--s) * 1px); }
+  .phone-wrap.scaled .phone { transform: scale(var(--s)); transform-origin: 0 0; }
+
+  /* ---------- Real footage and portraits (generated art, if present) ---------- */
+  .shot { width: 100%; height: 100%; overflow: hidden; position: relative; }
+  .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .clip-stage .shot img, .player .shot img, .sheet .preview .shot img { animation: kenburns 9s ease-in-out infinite alternate; }
+  @keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.13) translate(-1.5%, -1%); } }
+  .shot.zoom img { transform: scale(2.6); transform-origin: 50% 46%; animation: none; }
+  .ph img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 14px; }
+  .ph.sm img { border-radius: 10px; }
+  .ph.lg img { border-radius: 16px; }
+
+  /* ---------- Motion ---------- */
+  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+  .stagger > * { animation: rise 460ms var(--ease-out) backwards; }
+  .stagger > *:nth-child(2) { animation-delay: 60ms; }
+  .stagger > *:nth-child(3) { animation-delay: 110ms; }
+  .stagger > *:nth-child(4) { animation-delay: 150ms; }
+  .stagger > *:nth-child(5) { animation-delay: 185ms; }
+  .stagger > *:nth-child(6) { animation-delay: 215ms; }
+  .stagger > *:nth-child(7) { animation-delay: 240ms; }
+  .stagger > *:nth-child(n+8) { animation-delay: 260ms; }
+  .clip-stage .cam, .player .cam, .sheet .preview .cam { animation: pan 8s ease-in-out infinite alternate; }
+  @keyframes pan { to { transform: translateX(-16px); } }
+  .clip-stage .runner, .player .runner, .sheet .preview .runner { animation: bob 420ms ease-in-out infinite alternate; }
+  @keyframes bob { to { transform: translateY(-2.5px); } }
+  .clip-stage .ball, .player .ball, .sheet .preview .ball { animation: dribble 1.2s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate; }
+  @keyframes dribble { to { transform: translate(-22px, 3px); } }
+  .clip-stage .def, .player .def { animation: drift 3.2s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translateX(10px); } }
+  .why .crop::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--lime); box-shadow: 0 0 10px 2px rgba(215,255,58,0.55); animation: scan 1.6s ease-in-out infinite alternate; }
+  @keyframes scan { to { transform: translateY(var(--scan, 86px)); } }
+  .conf .bar i { transform-origin: left; animation: fill 900ms var(--ease-out) 150ms backwards; }
+  @keyframes fill { from { transform: scaleX(0); } }
+  .screen .alert h3::before { animation: ping 1.6s ease-out infinite; }
+  @keyframes ping { from { box-shadow: 0 0 0 0 rgba(242,101,45,0.55); } to { box-shadow: 0 0 0 10px rgba(242,101,45,0); } }
+  .screen .game-card::before { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,0.38) 50%, transparent 60%); transform: translateX(-100%); animation: sheen 5.5s ease-in-out 700ms infinite; pointer-events: none; }
+  @keyframes sheen { 0% { transform: translateX(-100%); } 35%, 100% { transform: translateX(100%); } }
+  .stat b, .learn b, .scoreline .score { font-variant-numeric: tabular-nums; }
+  .tick path { stroke-dasharray: 24; animation: draw 520ms var(--ease-out) 240ms backwards; }
+  @keyframes draw { from { stroke-dashoffset: 24; } }
+  .cand.picked::after { content: ""; position: absolute; top: 12px; right: 12px; width: 24px; height: 24px; border-radius: 50%; background: var(--lime) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B0E0C' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat; animation: pop 260ms var(--ease-out); }
+  .screen .player .play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--lime); animation: ring 1.8s ease-out infinite; pointer-events: none; }
+  @keyframes ring { from { transform: scale(1); opacity: 0.8; } to { transform: scale(1.6); opacity: 0; } }
+  .clip .th svg, .clip .th img { transition: transform 420ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) { .clip:hover .th svg, .clip:hover .th img { transform: scale(1.08); } }
+  .screen .pending .clock svg { animation: breathe 2.4s ease-in-out infinite; }
+  @keyframes breathe { 50% { opacity: 0.4; } }
+  .learn .spark svg { animation: twinkle 2.6s ease-in-out infinite; }
+  @keyframes twinkle { 50% { transform: scale(1.2) rotate(18deg); } }
+  .kid[aria-pressed="true"] .ph { animation: bump 300ms var(--ease-out); }
+  @keyframes bump { 40% { transform: scale(1.1); } }
+  .badge-dot { animation: pop 300ms var(--ease-out); }
+
+  /* ---------- Check screen polish ---------- */
+  .screen .cand { min-height: 156px; padding: 16px 14px; align-content: start; gap: 14px; }
+  .screen .cand > span:not(.wm):not(.pick) { position: relative; z-index: 1; }
+  .screen .cand .wm { top: -14px; bottom: auto; right: 8px; font-size: 92px; -webkit-text-stroke: 1.5px rgba(255,255,255,0.08); }
+  .screen .cand .sub { color: var(--muted); }
+  .screen .why { grid-template-columns: 108px 1fr; padding: 10px; }
+  .screen .crop { width: 108px; height: 88px; }
+  .screen .crop .lbl { font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; }
+  .check-media { display: grid; gap: 0; }
+
+  /* ---------- Tablet and desktop layouts (container queries on the device) ---------- */
+  .home-grid .col { display: grid; gap: 12px; align-content: start; }
+  @container (min-width: 700px) {
+    .app-head { padding: 24px 36px 18px; }
+    .screen .app-head h2 { font-size: 64px; }
+    .pad { padding: 0 36px 36px; }
+    .home-grid { grid-template-columns: 1.15fr 1fr; align-items: start; gap: 16px; }
+    .home-grid .game-card { grid-column: 1 / -1; padding: 24px; }
+    .screen .home-grid .scoreline { font-size: 44px; }
+    .screen .home-grid .stat b { font-size: 44px; }
+    .topbar { padding: 14px 36px 16px; }
+    .check-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 22px; padding: 0 36px 28px; align-items: start; }
+    .check-grid .clip-stage, .check-grid .why { margin-left: 0; margin-right: 0; }
+    .check-grid .ask { padding: 0; }
+    .done-wrap { max-width: 640px; margin: 0 auto; width: 100%; }
+    .reel-layout { display: grid; grid-template-columns: 1.3fr 1fr; gap: 22px; padding: 0 36px 28px; align-items: start; }
+    .reel-layout .player, .reel-layout .reel-actions { margin-left: 0; margin-right: 0; }
+    .reel-layout .reel-list { padding: 0; }
+    .sheet { left: 50%; right: auto; width: 640px; margin-left: -320px; }
+    .toast { left: 50%; right: auto; width: 460px; margin-left: -230px; }
+  }
+  @container (min-width: 1200px) {
+    .side { display: flex; }
+    .app-head, .topbar { padding-left: 48px; padding-right: 48px; }
+    .pad, .check-grid, .reel-layout { padding-left: 48px; padding-right: 48px; }
+    .check-grid { grid-template-columns: 1.55fr 1fr; gap: 28px; }
+    .sheet { left: calc(50% + 132px); }
+    .toast { left: calc(50% + 132px); }
+  }
+
   .mobile-bar { display: none; }
 
   /* ---------- Small screens: the phone becomes the page ---------- */
@@ -452,7 +588,7 @@
   </defs>
 </svg>
 
-<div class="page">
+<div class="page" data-device="phone">
   <section class="guide" aria-label="About this prototype">
     <span class="eyebrow"><i></i>SidelineReel · Roadmap item #1</span>
     <h1>Right kid,<br><em>right reel.</em></h1>
@@ -462,6 +598,11 @@
       <li><span class="n">2</span><span><b>Switch to parent</b> and open Maya's reel. Her goal only shows up after the team admin confirms it was her.</span></li>
       <li><span class="n">3</span><span>Tap <b>Wrong player?</b> on the breakaway clip and pick who it really is from the roster photos. The team admin approves your fix in one tap, and every answer trains the tagging model.</span></li>
     </ol>
+    <div class="device-switch" role="group" aria-label="Device">
+      <button type="button" class="press" data-device="phone" aria-pressed="true">Phone</button>
+      <button type="button" class="press" data-device="tablet" aria-pressed="false">Tablet</button>
+      <button type="button" class="press" data-device="desktop" aria-pressed="false">Desktop</button>
+    </div>
     <div class="guide-actions">
       <div class="role-switch" data-role="coach" role="group" aria-label="View as">
         <span class="thumb"></span>
@@ -489,10 +630,37 @@
         </div>
       </div>
       <div class="statusbar" id="statusbar">
-        <span>9:41</span>
-        <span class="icons" aria-hidden="true"><span style="width:17px;height:10px"></span><span style="width:15px;height:10px;border-radius:3px"></span><span style="width:24px;height:11px;border-radius:3px"></span></span>
+        <span class="sb-time">9:41</span>
+        <span class="icons" aria-hidden="true">
+          <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+          <svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.6l2.3-2.4a3.3 3.3 0 0 0-4.6 0z"/><path d="M3.5 7.1a6.4 6.4 0 0 1 9 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M1.1 4.5a9.8 9.8 0 0 1 13.8 0" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.6" fill="none" stroke="currentColor" opacity="0.45"/><rect x="2.2" y="2.2" width="16" height="8.6" rx="2"/><path d="M25 4.6v3.8a2 2 0 0 0 0-3.8z" opacity="0.45"/></svg>
+        </span>
       </div>
-      <main class="view" id="view" aria-live="polite"></main>
+      <div class="browserbar" aria-hidden="true">
+        <span class="dots"><i></i><i></i><i></i></span>
+        <span class="url"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>app.sidelinereel.com/ridgeline/u12-girls</span>
+      </div>
+      <div class="app">
+        <aside class="side" aria-label="SidelineReel navigation">
+          <div class="side-brand"><i><svg width="12" height="12" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="#0B0E0C"/></svg></i>SidelineReel</div>
+          <div class="side-team"><b>Ridgeline Youth Soccer</b><span>U12 Girls · Week 6 · 15 families</span></div>
+          <nav class="side-nav">
+            <button type="button" class="press" data-nav="home">This week</button>
+            <button type="button" class="press" data-nav="check">Clips to check <span class="badge-dot" data-coach-badge hidden></span></button>
+            <button type="button" class="press" data-nav="reel">Maya's reel</button>
+          </nav>
+          <div class="side-foot">
+            <small>Viewing as</small>
+            <div class="role-switch" data-role="coach" role="group" aria-label="View as">
+              <span class="thumb"></span>
+              <button type="button" data-role-btn="coach" aria-pressed="true">Team admin</button>
+              <button type="button" data-role-btn="parent" aria-pressed="false">Parent</button>
+            </div>
+          </div>
+        </aside>
+        <main class="view" id="view" aria-live="polite"></main>
+      </div>
       <div class="scrim" id="scrim"></div>
       <div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
       <div class="toast" id="toast" role="status"><span id="toast-msg"></span><button type="button" id="toast-undo">Undo</button></div>
@@ -520,17 +688,17 @@
 
   const BASE_QUEUE = [
     { id: "q1", event: "Goal", minute: "18:42", read: 4, conf: 0.62, cands: [14, 4], truth: 14,
-      reason: "#4 and #14 are both on your roster.", jersey: "14", look: "hide-first", color: "#E14B3B" },
+      reason: "#4 and #14 are both on your roster.", jersey: "14", look: "hide-first", color: "#E14B3B", img: "clips/goal-14" },
     { id: "q2", event: "Save", minute: "27:10", read: 1, conf: 0.71, cands: [1, 11], truth: 11,
-      reason: "#1 and #11 are both on your roster.", jersey: "11", look: "hide-last", color: "#E14B3B" },
+      reason: "#1 and #11 are both on your roster.", jersey: "11", look: "hide-last", color: "#E14B3B", img: "clips/save-11" },
     { id: "q3", event: "Assist", minute: "39:55", read: 21, conf: 0.58, cands: [21, 12], truth: 12,
-      reason: "#12 and #21 use the same digits, swapped.", jersey: "12", look: "motion", color: "#E14B3B" },
+      reason: "#12 and #21 use the same digits, swapped.", jersey: "12", look: "motion", color: "#E14B3B", img: "clips/assist-12" },
   ];
   const PARENT_CLIPS = [
-    { id: "p-goal", event: "Goal", minute: "18:42", jersey: "14", fromQueue: "q1" },
-    { id: "p1", event: "Shot on target", minute: "31:05", jersey: "14" },
-    { id: "p2", event: "Tackle won", minute: "44:10", jersey: "14" },
-    { id: "p-wrong", event: "Breakaway run", minute: "52:30", jersey: "4", conf: 0.93 },
+    { id: "p-goal", event: "Goal", minute: "18:42", jersey: "14", fromQueue: "q1", img: "clips/goal-14" },
+    { id: "p1", event: "Shot on target", minute: "31:05", jersey: "14", img: "clips/shot-14" },
+    { id: "p2", event: "Tackle won", minute: "44:10", jersey: "14", img: "clips/tackle-14" },
+    { id: "p-wrong", event: "Breakaway run", minute: "52:30", jersey: "4", conf: 0.93, img: "clips/breakaway-4" },
   ];
 
   const fresh = () => ({
@@ -546,8 +714,12 @@
   let S = fresh();
 
   // ---------- Footage mock-up (SVG) ----------
+  // Generated art (assets/players/<n>, assets/clips/<name>) replaces the drawings when the file exists
+  const IMG = {};
+  const shot = (key, zoom) => `<div class="shot${zoom ? " zoom" : ""}"><img src="${IMG[key]}" alt="" draggable="false"></div>`;
   function scene(num, opts = {}) {
-    const { look = "clear", color = "#E14B3B", vb = "0 0 320 180", event, defender = true } = opts;
+    const { look = "clear", color = "#E14B3B", vb = "0 0 320 180", event, defender = true, img, zoom = false } = opts;
+    if (img && IMG[img]) return shot(img, zoom);
     const d = String(num).split("");
     let digits = "";
     const y = 101, size = 26;
@@ -569,25 +741,28 @@
       : look === "hide-last"
       ? `<path d="M192 74 Q174 88 166 94" stroke="#E9B98F" stroke-width="9" stroke-linecap="round" fill="none"/>`
       : `<path d="M140 74 Q128 92 124 108" stroke="#E9B98F" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M180 74 Q192 92 197 106" stroke="#E9B98F" stroke-width="8" stroke-linecap="round" fill="none"/>`;
-    const stripes = Array.from({ length: 8 }, (_, i) =>
+    const stripes = Array.from({ length: 9 }, (_, i) =>
       `<rect x="${i * 40}" y="40" width="40" height="140" fill="${i % 2 ? "#2F7A52" : "#2A714B"}"/>`).join("");
     const def = defender ? `
-      <g filter="url(#blur-bg)" opacity="0.85">
+      <g class="def"><g filter="url(#blur-bg)" opacity="0.85">
         <circle cx="62" cy="70" r="9" fill="#C9966F"/><rect x="50" y="80" width="24" height="30" rx="6" fill="#2D5BD1"/>
         <rect x="52" y="110" width="8" height="26" fill="#1C2C55"/><rect x="64" y="110" width="8" height="26" fill="#1C2C55"/>
       </g>
       <g filter="url(#blur-bg)" opacity="0.7">
         <circle cx="262" cy="64" r="8" fill="#8C5B3F"/><rect x="251" y="73" width="22" height="27" rx="6" fill="${color}"/>
         <rect x="253" y="100" width="7" height="24" fill="#222"/><rect x="264" y="100" width="7" height="24" fill="#222"/>
-      </g>` : "";
+      </g></g>` : "";
     return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <rect width="320" height="40" fill="url(#sky)"/>
-      <rect y="34" width="320" height="8" fill="#DCE6DD" opacity="0.6"/>
+      <g class="cam">
+      <rect width="340" height="40" fill="url(#sky)"/>
+      <rect y="34" width="340" height="8" fill="#DCE6DD" opacity="0.6"/>
       ${stripes}
-      <path d="M0 150 L320 120" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
+      <path d="M0 150 L340 117" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
       <ellipse cx="236" cy="150" rx="70" ry="16" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+      </g>
       ${def}
       <ellipse cx="160" cy="166" rx="28" ry="5" fill="rgba(0,0,0,0.25)"/>
+      <g class="runner">
       <rect x="146" y="124" width="10" height="38" rx="4" fill="#E9B98F"/>
       <rect x="164" y="124" width="10" height="38" rx="4" fill="#E9B98F"/>
       <rect x="145" y="140" width="12" height="14" fill="#F4F4F4"/><rect x="163" y="140" width="12" height="14" fill="#F4F4F4"/>
@@ -597,10 +772,11 @@
       ${arm}
       <circle cx="160" cy="54" r="13" fill="#E9B98F"/>
       <path d="M147 50 Q160 34 173 50 Q166 44 160 45 Q152 44 147 50Z" fill="#3B2416"/>
-      <circle cx="198" cy="160" r="7" fill="#fff"/><path d="M194 157 l4 3 4 -3 M198 160 v5" stroke="#222" stroke-width="1.2" fill="none"/>
+      </g>
+      <g class="ball"><circle cx="198" cy="160" r="7" fill="#fff"/><path d="M194 157 l4 3 4 -3 M198 160 v5" stroke="#222" stroke-width="1.2" fill="none"/></g>
     </svg>`;
   }
-  const crop = (q) => scene(q.jersey, { look: q.look, color: q.color, vb: "128 62 64 52", defender: false });
+  const crop = (q) => scene(q.jersey, { look: q.look, color: q.color, vb: "128 62 64 52", defender: false, img: q.img, zoom: true });
 
   // ---------- Roster photos (illustrated stand-ins for club roster photos) ----------
   const HAIR = {
@@ -611,6 +787,7 @@
     buns:  h => `<g fill="${h}"><circle cx="17" cy="14" r="6.5"/><circle cx="47" cy="14" r="6.5"/><path d="M18 30 Q20 11 32 11 Q44 11 46 30 Q42 19 32 19 Q22 19 18 30Z"/></g>`,
   };
   function avatar(p) {
+    if (IMG["players/" + p.n]) return `<img src="${IMG["players/" + p.n]}" alt="" draggable="false">`;
     return `<svg viewBox="0 0 64 64" aria-hidden="true">
       <rect width="64" height="64" fill="${p.bg}"/>
       <path d="M8 64 Q11 46 32 46 Q53 46 56 64Z" fill="#E14B3B"/>
@@ -663,8 +840,55 @@
       html = parentReel();
     }
     view.innerHTML = html;
+    const nav = S.role === "parent" ? "reel" : S.coachView === "check" ? "check" : "home";
+    document.querySelectorAll("[data-nav]").forEach(b => b.dataset.nav === nav ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
+    countUp();
     if (anim) { view.classList.remove("view-enter"); void view.offsetWidth; view.classList.add("view-enter"); }
     view.scrollTop = 0;
+  }
+
+  const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function countUp() {
+    view.querySelectorAll("[data-count]").forEach(el => {
+      const to = Number(el.dataset.count);
+      if (reduceMotion() || !to) { el.textContent = to; return; }
+      const t0 = performance.now(), d = 750;
+      const step = t => { const k = Math.min(1, (t - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    });
+  }
+
+  // ---------- Device frames: phone / tablet / desktop ----------
+  const page = document.querySelector(".page"), wrap = document.querySelector(".phone-wrap");
+  const DEVICE = { tablet: [1180, 820], desktop: [1440, 900] };
+  function fit() {
+    const d = page.dataset.device;
+    if (d === "phone" || innerWidth <= 860) { wrap.classList.remove("scaled"); return; }
+    const [w, h] = DEVICE[d];
+    const guideW = 300 + 36 + 64;
+    const s = Math.min(1, (innerWidth - guideW) / w, (innerHeight - 32) / h);
+    wrap.style.setProperty("--w", w); wrap.style.setProperty("--h", h); wrap.style.setProperty("--s", s.toFixed(4));
+    wrap.classList.add("scaled");
+  }
+  function setDevice(d) {
+    page.dataset.device = d;
+    document.querySelectorAll("[data-device]").forEach(b => b.getAttribute("data-device") && b.tagName === "BUTTON" && b.setAttribute("aria-pressed", String(b.dataset.device === d)));
+    closeSheet(); hideToast(); fit(); render();
+  }
+  addEventListener("resize", fit);
+
+  // ---------- Generated art: load if present, else keep the drawings ----------
+  function preload() {
+    const keys = [...ROSTER.map(p => "players/" + p.n), ...new Set([...BASE_QUEUE, ...PARENT_CLIPS].map(x => x.img))];
+    const exts = [".png", ".jpg", ".jpeg", ".webp"];
+    const tryLoad = (key, i = 0) => new Promise(res => {
+      if (i >= exts.length) return res();
+      const im = new Image();
+      im.onload = () => { IMG[key] = "assets/" + key + exts[i]; res(); };
+      im.onerror = () => tryLoad(key, i + 1).then(res);
+      im.src = "assets/" + key + exts[i];
+    });
+    Promise.all(keys.map(k => tryLoad(k))).then(() => { if (Object.keys(IMG).length && !sheet.classList.contains("on")) render(false); });
   }
 
   // ---------- Coach: home ----------
@@ -680,22 +904,24 @@
       <div class="ok"><h3>Nothing to check</h3><p>Every clip from this game has a confirmed player. Reels go out Sunday 7:30 pm.</p></div>`;
     return `
       <div class="app-head"><div class="team">Ridgeline U12 Girls · Priya Shah, team admin</div><h2>This week</h2></div>
-      <div class="pad">
+      <div class="pad home-grid stagger">
         <div class="game-card">
           <div class="meta">Week 6 · Sat Dec 5 · Footage processed</div>
           <div class="scoreline">vs Lakeside FC <span class="score">3–2</span></div>
           <div class="stats">
-            <div class="stat"><b>44</b><span>highlight clips found</span></div>
-            <div class="stat"><b>${41 + confirmed}</b><span>matched to a player</span></div>
-            <div class="stat"><b>15</b><span>families get a reel</span></div>
+            <div class="stat"><b data-count="44">44</b><span>highlight clips found</span></div>
+            <div class="stat"><b data-count="${41 + confirmed}">${41 + confirmed}</b><span>matched to a player</span></div>
+            <div class="stat"><b data-count="15">15</b><span>families get a reel</span></div>
           </div>
         </div>
-        ${alert}
+        <div class="col">${alert}</div>
+        <div class="col">
         <div class="section-label">Why some clips need a check</div>
         <div class="card rows">
           <div class="row"><span class="k">Look-alike numbers on your roster</span><span class="v">1 · 11 · 4 · 14 · 12 · 21</span></div>
           <div class="row"><span class="k">We only ask when we're under 85% sure or numbers look alike</span></div>
           <div class="row"><span class="k">Who can check: Priya (team admin), Coach Daniels. If nobody checks in 12 hours, the club admin gets a reminder.</span></div>
+        </div>
         </div>
       </div>`;
   }
@@ -713,7 +939,7 @@
       return `<button class="cand" data-act="assign" data-n="${n}" aria-label="It's ${esc(p.name)}, number ${n}">
         <span class="wm" aria-hidden="true">${n}</span>
         ${q.suggested === n ? '<span class="pick">Parent\'s pick</span>' : ""}
-        ${photo(p)}
+        ${photo(p, "ph lg")}
         <span><span class="nm">${esc(p.name)}</span><br><span class="sub">${esc(p.pos)} · ${p.seen}</span></span>
       </button>`;
     }).join("");
@@ -723,9 +949,10 @@
         <span class="title">Clip ${doneCount + 1} of ${total}</span>
         <span class="progress" aria-hidden="true">${dots}</span>
       </div>
-      <div id="check-body" class="swap-in">
+      <div id="check-body" class="check-grid swap-in">
+        <div class="check-media">
         <div class="clip-stage">
-          ${scene(q.jersey, { look: q.look, color: q.color })}
+          ${scene(q.jersey, { look: q.look, color: q.color, img: q.img })}
           <div class="chip-row"><span class="chip">${q.event} · ${q.minute}</span>${q.reported ? '<span class="chip lime">Fix from a parent</span>' : '<span class="chip">vs Lakeside FC</span>'}</div>
           <div class="scrub"><i></i></div>
         </div>
@@ -736,9 +963,10 @@
             <p>${q.reported ? `<b>We tagged this as #${q.read} (${esc(byNum(q.read).name)}).</b> ` : ""}${esc(q.reason)}</p>
           </div>
         </div>
+        </div>
         <div class="ask">
           <h3>Who is this?</h3>
-          <div class="cands">${cands}</div>
+          <div class="cands stagger">${cands}</div>
           <div class="alt">
             <button class="btn btn-ghost press" data-act="other">Someone else</button>
             <button class="btn btn-ghost press" data-act="none">Not our player</button>
@@ -756,17 +984,19 @@
       return `<div class="row answer">${a === "none" ? '<span class="mini x">–</span>' : photo(byNum(a), "ph sm")}<span class="k">${q.event} · ${q.minute}${q.reported ? " (parent fix)" : ""}</span><span class="v">${who}</span></div>`;
     }).join("");
     return `
+      <div class="done-wrap">
       <div class="done-hero">
         <div class="tick">${ICON.check}</div>
         <h2>All clear</h2>
         <p>Every clip now goes to the right kid's reel.<br>Reels and the team recap go out <b>Sunday 7:30 pm</b>.</p>
       </div>
-      <div class="pad">
+      <div class="pad stagger">
         <div class="section-label">What you confirmed</div>
         <div class="card rows">${rows}</div>
-        <div class="learn"><span class="spark">${ICON.spark}</span><span><b>${Object.keys(S.answers).length} answer${Object.keys(S.answers).length === 1 ? "" : "s"} sent to the tagging model.</b> Each one is a labelled example, so SidelineReel gets better at telling look-alike numbers apart.</span></div>
+        <div class="learn"><span class="spark">${ICON.spark}</span><span><b><span data-count="${Object.keys(S.answers).length}">${Object.keys(S.answers).length}</span> answer${Object.keys(S.answers).length === 1 ? "" : "s"} sent to the tagging model.</b> Each one is a labelled example, so SidelineReel gets better at telling look-alike numbers apart.</span></div>
         <button class="btn btn-lime press" data-act="to-parent">See Maya's reel as her parent</button>
         <button class="btn btn-ghost press" data-act="home">Back to this week</button>
+      </div>
       </div>`;
   }
 
@@ -781,7 +1011,7 @@
     const checked = c => c.fromQueue || S.answers["r-" + c.id] === MAYA;
     const list = clips.map(c => `
       <div class="clip" data-clip="${c.id}">
-        <div class="th">${scene(c.jersey, { look: "clear", defender: false })}</div>
+        <div class="th">${scene(c.jersey, { look: "clear", defender: false, img: c.img })}</div>
         <div>
           <div class="t">${c.event}</div>
           <div class="m">${c.minute} · vs Lakeside FC ${checked(c) ? `<span class="tag">${ICON.shield} Checked by ${COACH}, team admin</span>` : ""}</div>
@@ -800,10 +1030,11 @@
     const pend = waits.map(w => `<div class="pending"><span class="clock">${ICON.clock}</span><span>${w}</span></div>`).join("");
     const heroJersey = clips[0] ? clips[0].jersey : "14";
     return `
+      <div class="app-head"><div class="team">Ridgeline U12 Girls · Week 6</div><h2>Maya's highlights</h2></div>
+      <div class="reel-layout">
       <div class="reel-top">
-        <div class="app-head"><div class="team">Ridgeline U12 Girls · Week 6</div><h2>Maya's highlights</h2></div>
         <div class="player" id="player">
-          ${scene(heroJersey, { look: "clear" })}
+          ${scene(heroJersey, { look: "clear", img: clips[0]?.img })}
           <div class="segs">${clips.map(() => "<span><i></i></span>").join("")}</div>
           <button class="play press" data-act="play" aria-label="Play Maya's reel">${ICON.play}</button>
           <span class="cap">${clips.length} clip${clips.length === 1 ? "" : "s"} · ${clips.length * 9}s</span>
@@ -813,10 +1044,12 @@
           <button class="icon-btn press" data-act="save" aria-label="Save to camera roll">${ICON.dl}</button>
         </div>
       </div>
-      <div class="pad" style="padding-top:16px">
+      </div>
+      <div class="pad reel-list" style="padding-top:16px">
         <div class="section-label">In this reel</div>
-        <div class="clip-list">${list || '<div class="card" style="font-size:14px;color:var(--ink-2)">No clips in Maya\'s reel yet.</div>'}</div>
+        <div class="clip-list stagger">${list || '<div class="card" style="font-size:14px;color:var(--ink-2)">No clips in Maya\'s reel yet.</div>'}</div>
         ${pend}
+      </div>
       </div>`;
   }
 
@@ -886,10 +1119,10 @@
       <h3 id="sheet-title">Who's in this clip?</h3>
       <p>Pick the player you see. ${COACH}, the team admin, confirms it, then the clip moves to the right kid's reel.</p>
       <div class="sheet-clip">
-        <div class="preview">${scene(c.jersey, { look: "clear" })}</div>
-        <div class="crop">${scene(c.jersey, { look: "clear", vb: "128 62 64 52", defender: false })}<span class="lbl">Jersey</span></div>
+        <div class="preview">${scene(c.jersey, { look: "clear", img: c.img })}</div>
+        <div class="crop">${scene(c.jersey, { look: "clear", vb: "128 62 64 52", defender: false, img: c.img, zoom: true })}<span class="lbl">Jersey</span></div>
       </div>
-      <div class="kids">${tiles}</div>
+      <div class="kids stagger">${tiles}</div>
       <div class="stack">
         <button class="btn btn-primary press" data-act="send-fix" data-id="${id}" disabled>Pick a player</button>
         <button class="btn btn-ghost press" data-act="send-unsure" data-id="${id}">It's not Maya, but I'm not sure who</button>
@@ -916,7 +1149,7 @@
         id: "r-" + id, event: c.event, minute: c.minute, read: MAYA, conf: c.conf || 0.9,
         cands: n ? [n, MAYA] : [fallback, MAYA], suggested: n || null,
         reason: n ? `Maya's parent says this is ${byNum(n).name} (#${n}).` : "Maya's parent says this isn't Maya.",
-        jersey: c.jersey, look: "clear", color: "#E14B3B", reported: true,
+        jersey: c.jersey, look: "clear", color: "#E14B3B", reported: true, img: c.img,
       };
       S.queue = S.queue.filter(q => q.id !== item.id);
       delete S.answers[item.id];
@@ -944,7 +1177,7 @@
     openSheet(`
       <h3 id="sheet-title">Who is it?</h3>
       <p>Pick anyone on the Ridgeline U12 Girls roster.</p>
-      <div class="roster">${list}</div>
+      <div class="roster stagger">${list}</div>
       <button class="btn btn-ghost press" data-act="close">Cancel</button>`);
   }
 
@@ -975,6 +1208,17 @@
       if (S.role === "coach" && S.coachView === "done" && pending().length) S.coachView = "home";
       render(); return;
     }
+    const dev = e.target.closest("button[data-device]");
+    if (dev) { setDevice(dev.dataset.device); return; }
+    const navBtn = e.target.closest("[data-nav]");
+    if (navBtn) {
+      if (playing) { clearTimeout(playing.t); playing = null; }
+      closeSheet(); hideToast();
+      const n = navBtn.dataset.nav;
+      if (n === "reel") S.role = "parent";
+      else { S.role = "coach"; S.coachView = n === "check" ? (pending().length ? "check" : "done") : "home"; }
+      render(); return;
+    }
     if (e.target.closest("[data-reset]")) { closeSheet(); hideToast(); S = fresh(); render(); return; }
     if (e.target === scrim) { closeSheet(); return; }
     const a = e.target.closest("[data-act]");
@@ -1003,6 +1247,8 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("on")) closeSheet(); });
 
   render();
+  fit();
+  preload();
 })();
 </script>
 </body>
