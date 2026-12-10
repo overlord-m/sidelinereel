@@ -347,6 +347,10 @@
     .mobile-bar .role-switch button { min-width: 0; padding: 8px 12px; font-size: 13px; }
     .mobile-bar .brand { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 18px; }
   }
+  @media (max-width: 420px) {
+    .mobile-bar { justify-content: center; }
+    .mobile-bar .brand { display: none; }
+  }
 
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
@@ -371,16 +375,16 @@
   <section class="guide" aria-label="About this prototype">
     <span class="eyebrow"><i></i>SidelineReel · Roadmap item #1</span>
     <h1>Right kid,<br>right reel.</h1>
-    <p class="lede">When two kids on a roster wear look-alike numbers (4 and 14, 1 and 11, 12 and 21), SidelineReel stops guessing. The coach confirms the clip in one tap before reels go out. If a wrong clip still slips through, a parent picks the right kid from the roster photos and the fix goes to the coach.</p>
+    <p class="lede">When two kids on a roster wear look-alike numbers (4 and 14, 1 and 11, 12 and 21), SidelineReel stops guessing. The team admin (usually the team manager, sometimes the coach) confirms the clip in one tap before reels go out. If a wrong clip still slips through, a parent picks the right kid from the roster photos and the fix goes to the team admin.</p>
     <ol class="steps">
-      <li><span class="n">1</span><span><b>As the coach</b>, check the 3 clips the app wasn't sure about. Each one takes a single tap.</span></li>
-      <li><span class="n">2</span><span><b>Switch to parent</b> and open Maya's reel. Her goal only shows up after the coach confirms it was her.</span></li>
-      <li><span class="n">3</span><span>Tap <b>Wrong player?</b> on the breakaway clip and pick who it really is from the roster photos. The coach approves your fix in one tap, and every answer trains the tagging model.</span></li>
+      <li><span class="n">1</span><span><b>As the team admin</b>, check the 3 clips the app wasn't sure about. Each one takes a single tap.</span></li>
+      <li><span class="n">2</span><span><b>Switch to parent</b> and open Maya's reel. Her goal only shows up after the team admin confirms it was her.</span></li>
+      <li><span class="n">3</span><span>Tap <b>Wrong player?</b> on the breakaway clip and pick who it really is from the roster photos. The team admin approves your fix in one tap, and every answer trains the tagging model.</span></li>
     </ol>
     <div class="guide-actions">
       <div class="role-switch" data-role="coach" role="group" aria-label="View as">
         <span class="thumb"></span>
-        <button type="button" data-role-btn="coach" aria-pressed="true">Coach <span class="badge-dot" data-coach-badge hidden></span></button>
+        <button type="button" data-role-btn="coach" aria-pressed="true">Team admin <span class="badge-dot" data-coach-badge hidden></span></button>
         <button type="button" data-role-btn="parent" aria-pressed="false">Parent</button>
       </div>
       <button type="button" class="link-btn" data-reset>Reset demo</button>
@@ -398,7 +402,7 @@
         <span class="brand">SidelineReel</span>
         <div class="role-switch" data-role="coach" role="group" aria-label="View as">
           <span class="thumb"></span>
-          <button type="button" data-role-btn="coach" aria-pressed="true">Coach <span class="badge-dot" data-coach-badge hidden></span></button>
+          <button type="button" data-role-btn="coach" aria-pressed="true">Team admin <span class="badge-dot" data-coach-badge hidden></span></button>
           <button type="button" data-role-btn="parent" aria-pressed="false">Parent</button>
         </div>
       </div>
@@ -417,7 +421,7 @@
 <script>
 (() => {
   // ---------- Demo data ----------
-  const COACH = "Coach Daniels";
+  const COACH = "Priya";            // the team admin who reviews clips (team manager, or the coach)
   const ROSTER = [
     { n: 1,  name: "Ava Brooks",    pos: "Goalkeeper", seen: "6 clips", skin: "#F1C7A5", hair: "#C98B3E", style: "pony",  bg: "#DDE9F7" },
     { n: 4,  name: "Sofia Alvarez", pos: "Defender",   seen: "3 clips", skin: "#D9A47C", hair: "#2B1A12", style: "buns",  bg: "#F6E3D3" },
@@ -593,7 +597,7 @@
       </div>` : `
       <div class="ok"><h3>Nothing to check</h3><p>Every clip from this game has a confirmed player. Reels go out Sunday 7:30 pm.</p></div>`;
     return `
-      <div class="app-head"><div class="team">Ridgeline U12 Girls · ${COACH}</div><h2>This week</h2></div>
+      <div class="app-head"><div class="team">Ridgeline U12 Girls · Priya Shah, team admin</div><h2>This week</h2></div>
       <div class="pad">
         <div class="game-card">
           <div class="meta">Week 6 · Sat Dec 5 · Footage processed</div>
@@ -609,6 +613,7 @@
         <div class="card rows">
           <div class="row"><span class="k">Look-alike numbers on your roster</span><span class="v">1 · 11 · 4 · 14 · 12 · 21</span></div>
           <div class="row"><span class="k">We only ask when we're under 85% sure or numbers look alike</span></div>
+          <div class="row"><span class="k">Who can check: Priya (team admin), Coach Daniels. If nobody checks in 12 hours, the club admin gets a reminder.</span></div>
         </div>
       </div>`;
   }
@@ -696,12 +701,12 @@
         <div class="th">${scene(c.jersey, { look: "clear", defender: false })}</div>
         <div>
           <div class="t">${c.event}</div>
-          <div class="m">${c.minute} · vs Lakeside FC ${checked(c) ? `<span class="tag">${ICON.shield} Checked by ${COACH}</span>` : ""}</div>
+          <div class="m">${c.minute} · vs Lakeside FC ${checked(c) ? `<span class="tag">${ICON.shield} Checked by ${COACH}, team admin</span>` : ""}</div>
           <button class="notme" data-act="wrong" data-id="${c.id}">Wrong player?</button>
         </div>
       </div>`).join("");
     const waits = [];
-    if (!("q1" in S.answers)) waits.push(`<b>1 more clip is on its way.</b> ${COACH} is confirming it's Maya before it joins her reel.`);
+    if (!("q1" in S.answers)) waits.push(`<b>1 more clip is on its way.</b> ${COACH}, the team admin, is confirming it's Maya before it joins her reel.`);
     PARENT_CLIPS.filter(c => S.removed.has(c.id)).forEach(c => {
       const q = S.queue.find(x => x.id === "r-" + c.id);
       if (!q) return;
@@ -796,7 +801,7 @@
       </button>`).join("");
     openSheet(`
       <h3 id="sheet-title">Who's in this clip?</h3>
-      <p>Pick the player you see. ${COACH} confirms it, then the clip moves to the right kid's reel.</p>
+      <p>Pick the player you see. ${COACH}, the team admin, confirms it, then the clip moves to the right kid's reel.</p>
       <div class="sheet-clip">
         <div class="preview">${scene(c.jersey, { look: "clear" })}</div>
         <div class="crop">${scene(c.jersey, { look: "clear", vb: "128 62 64 52", defender: false })}<span class="lbl">Jersey</span></div>
@@ -835,7 +840,7 @@
       S.queue.push(item);
       if (S.coachView === "done") S.coachView = "home";
       render(false);
-      showToast(n ? `Sent to ${COACH}. Until it's confirmed, the clip is out of Maya's reel.` : `Sent to ${COACH} to check. The clip is out of Maya's reel for now.`, () => undoFix(id));
+      showToast(n ? `Sent to ${COACH}, the team admin. Until it's confirmed, the clip is out of Maya's reel.` : `Sent to ${COACH} to check. The clip is out of Maya's reel for now.`, () => undoFix(id));
     };
     if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) { el.classList.add("leaving"); setTimeout(finish, 200); }
     else finish();
