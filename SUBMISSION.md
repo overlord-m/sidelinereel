@@ -61,10 +61,10 @@ Livestreaming in the next six weeks. For the reasons above, it comes next, after
 
 ### If someone pushes back
 
-- "We lose $180k if we say no." We are saying yes to livestreaming, just after the next six weeks. Ridgeline renewed half its parents on reels, and the reels at Ridgeline are mis-tagging players right now. A livestreaming promise for signups would be a date we miss. A fix she can see, a design-partner seat and a scoped plan give her board something real to look at.
-- "Then why not build both at once?" Livestreaming needs the same video and engineering people as the reel fix, and it brings new infrastructure and safeguarding work. Splitting the team would slow the fix that protects the renewal. Discovery for livestreaming can run in parallel because it needs Carla's board and research time, not engineers.
-- "58% of parents asked for editing. Aren't you ignoring users?" In the same 90 days fewer than 1 in 1,000 parents finished an edit while 90% of recaps got shared. I'd rather go by what parents actually do.
-- "Share rate is 92%, so the reels are fine." That figure leaves out the 30% of reels nobody opens. Over all reels it is about 64%, and the analytics team ties part of that gap to the exact bug ranked first.
+- **"We lose $180k if we say no."** We are saying yes to livestreaming, just after the next six weeks. Ridgeline renewed half its parents on reels, and the reels at Ridgeline are mis-tagging players right now. A livestreaming promise for signups would be a date we miss. A fix she can see, a design-partner seat and a scoped plan give her board something real to look at.
+- **"Then why not build both at once?"** Livestreaming needs the same video and engineering people as the reel fix, and it brings new infrastructure and safeguarding work. Splitting the team would slow the fix that protects the renewal. Discovery for livestreaming can run in parallel because it needs Carla's board and research time, not engineers.
+- **"58% of parents asked for editing. Aren't you ignoring users?"** In the same 90 days fewer than 1 in 1,000 parents finished an edit while 90% of recaps got shared. I'd rather go by what parents actually do.
+- **"Share rate is 92%, so the reels are fine."** That figure leaves out the 30% of reels nobody opens. Over all reels it is about 64%, and the analytics team ties part of that gap to the exact bug ranked first.
 - What would change my mind on timing: if discovery shows a small version (for example, one camera, one field, club-only viewers) that reuses the existing sideline cameras without new safeguarding risk, it could start sooner, right after the reel fix ships.
 
 ---
@@ -102,7 +102,7 @@ SidelineReel reads a jersey number from footage and matches it to the roster. Wh
 - Needs check rules (confidence threshold + look-alike pairs) and holding those clips back
 - Reviewer confirmation screen (mobile first), per-game notification to the team's reviewer, and a 12-hour reminder to the club admin
 - Review deadline with leave-out fallback
-- "Wrong player?" on parent reels: pick the right player from roster photos, instant removal from their child's reel, reviewer confirms
+- **"Wrong player?"** on parent reels: pick the right player from roster photos, instant removal from their child's reel, reviewer confirms
 - Roster photos shown to that team's reviewer, coach and families only, as a way for people to recognise players
 - Labelled-example logging from every reviewer answer
 - Thumbnail chosen only from confirmed or high-confidence clips
