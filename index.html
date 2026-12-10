@@ -233,7 +233,7 @@
   .learn b { color: var(--lime); }
   .learn .spark { color: var(--lime); margin-top: 1px; }
   .sheet-clip { display: grid; grid-template-columns: 1fr 92px; gap: 8px; margin-bottom: 14px; }
-  .sheet-clip .preview { margin: 0; height: 76px; aspect-ratio: auto; }
+  .sheet .sheet-clip .preview { margin: 0; height: 76px; width: 100%; aspect-ratio: auto; }
   .kids { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
   .kid { display: grid; justify-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 16px; border: 2px solid transparent; background: #F4F6F1; transition: transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease; }
   .kid[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); }
@@ -792,7 +792,7 @@
       <button class="kid press" data-act="choose" data-n="${p.n}" aria-pressed="false">
         ${photo(p, "ph lg")}
         <span class="kn">${esc(p.name.split(" ")[0])}</span>
-        <span class="ks${similar ? " sim" : ""}">${similar ? "Similar number" : "#" + p.n}</span>
+        <span class="ks${similar ? " sim" : ""}">${similar ? "Similar #" : "#" + p.n}</span>
       </button>`).join("");
     openSheet(`
       <h3 id="sheet-title">Who's in this clip?</h3>
