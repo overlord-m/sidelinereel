@@ -124,12 +124,27 @@ SidelineReel reads a jersey number from footage and matches it to the roster. Wh
 
 ## Task 3. Prototype
 
-**Live:** https://overlord-m.github.io/sidelinereel/ (single HTML file in the repo; also runs if opened straight from disk)
+**Live:** https://overlord-m.github.io/sidelinereel/
+**Runnable file:** [`index.html`](https://github.com/overlord-m/sidelinereel/blob/main/index.html), opens offline in any browser. How to use it: [README](https://github.com/overlord-m/sidelinereel#readme).
 
-_details to be added_
+The prototype covers the core flow of the spec in three steps, from the coach's side and the parent's side.
+
+| Step | Screen | What it shows from the spec |
+|---|---|---|
+| 1 | **Coach: This week** | One notification per game: "3 clips need your check", with the deadline and the rule that unchecked clips are left out, never guessed (criteria 7, 10) |
+| 2 | **Coach: Who is this?** | The clip, a jersey close-up, what the model read and how sure it was, why it was flagged ("#4 and #14 are both on your roster"), and the two most likely kids. One tap assigns; "Someone else" opens the roster; "Not our player" removes it (criteria 1, 5, 6) |
+| 3 | **Parent: Maya's highlights** | Her goal appears only after the coach confirms it, with a "Checked by Coach Daniels" tag; before that, "1 more clip is waiting" (criterion 4). "Not Maya?" on any clip removes it at once with Undo and sends it back to the coach marked "Flagged by parent" (criterion 8) |
+
+The demo data uses the exact mix-ups from the support tickets: 14 read as 4, 1 vs 11, and swapped digits (12 vs 21). The fourth clip shows failure mode 2 from the spec: the model was 93% sure and wrong, and the parent report is what catches it.
+
+Built with Claude Code as a single HTML file (no framework, no build step), hosted on GitHub Pages. Checked in Chrome at desktop, 390px and 360px widths, with every path clicked through, including Undo and Reset.
 
 ---
 
 ## Task 4. AI workflow note
 
-_to be written_
+I used Claude Code throughout. It read the five materials side by side and pointed out that the wrong-kid bug appears in three of them (tickets, the analytics note, and a Ridgeline parent's ticket), worked out the share rate over all reels (0.92 × 0.70 ≈ 64%), drafted the ranking table and the spec, and built and tested the prototype in Chrome.
+
+What I kept human: the ranking itself, the call to say no to livestreaming for our biggest account, what we offer Carla instead, and the pushback answers. Those are judgment calls about people and risk, and they are the part of this job I would be accountable for.
+
+What I checked or rejected: the first build of the prototype had a bug where the coach's screen froze after picking a kid, because two CSS animations clashed. The deadline text also mentioned a "Skip" button that didn't exist. I caught both by clicking through every path before shipping. I also chose not to include face recognition, the obvious technical fix for jersey mix-ups: it means biometric data on children, and a coach confirming a clip is cheaper, safer and fast enough.
