@@ -461,7 +461,7 @@
   .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .clip-stage .shot img, .player .shot img, .sheet .preview .shot img { animation: kenburns 9s ease-in-out infinite alternate; }
   @keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.13) translate(-1.5%, -1%); } }
-  .shot.zoom img { transform: scale(2.6); transform-origin: 50% 46%; animation: none; }
+  .shot.zoom img { transform: scale(2.6); transform-origin: 50% 52%; animation: none; }
   .ph img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 14px; }
   .ph.sm img { border-radius: 10px; }
   .ph.lg img { border-radius: 16px; }
@@ -481,7 +481,7 @@
   .clip-stage .runner, .player .runner, .sheet .preview .runner { animation: bob 420ms ease-in-out infinite alternate; }
   @keyframes bob { to { transform: translateY(-2.5px); } }
   .clip-stage .ball, .player .ball, .sheet .preview .ball { animation: dribble 1.2s cubic-bezier(0.77, 0, 0.175, 1) infinite alternate; }
-  @keyframes dribble { to { transform: translate(-22px, 3px); } }
+  @keyframes dribble { to { transform: translate(-18px, 1px); } }
   .clip-stage .def, .player .def { animation: drift 3.2s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: translateX(10px); } }
   .why .crop::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--lime); box-shadow: 0 0 10px 2px rgba(215,255,58,0.55); animation: scan 1.6s ease-in-out infinite alternate; }
@@ -738,9 +738,9 @@
     }
     // An arm crossing the jersey hides part of the number on "hide-*" clips
     const arm = look === "hide-first"
-      ? `<path d="M128 74 Q146 88 156 94" stroke="#E9B98F" stroke-width="9" stroke-linecap="round" fill="none"/>`
+      ? `<path d="M136 76 Q148 88 157 93" stroke="#E9B98F" stroke-width="6" stroke-linecap="round" fill="none"/>`
       : look === "hide-last"
-      ? `<path d="M192 74 Q174 88 166 94" stroke="#E9B98F" stroke-width="9" stroke-linecap="round" fill="none"/>`
+      ? `<path d="M184 76 Q172 88 165 93" stroke="#E9B98F" stroke-width="6" stroke-linecap="round" fill="none"/>`
       : `<path d="M140 74 Q128 92 124 108" stroke="#E9B98F" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M180 74 Q192 92 197 106" stroke="#E9B98F" stroke-width="8" stroke-linecap="round" fill="none"/>`;
     const stripes = Array.from({ length: 9 }, (_, i) =>
       `<rect x="${i * 40}" y="40" width="40" height="140" fill="${i % 2 ? "#2F7A52" : "#2A714B"}"/>`).join("");
@@ -774,7 +774,7 @@
       <circle cx="160" cy="54" r="13" fill="#E9B98F"/>
       <path d="M147 50 Q160 34 173 50 Q166 44 160 45 Q152 44 147 50Z" fill="#3B2416"/>
       </g>
-      <g class="ball"><circle cx="198" cy="160" r="7" fill="#fff"/><path d="M194 157 l4 3 4 -3 M198 160 v5" stroke="#222" stroke-width="1.2" fill="none"/></g>
+      <g class="ball"><circle cx="196" cy="152" r="6" fill="#fff"/><path d="M192.5 149.5 l3.5 2.5 3.5 -2.5 M196 152 v4" stroke="#222" stroke-width="1.2" fill="none"/></g>
     </svg>`;
   }
   const crop = (q) => scene(q.jersey, { look: q.look, color: q.color, vb: "128 62 64 52", defender: false, img: q.img, zoom: true });
