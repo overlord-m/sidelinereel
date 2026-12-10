@@ -50,7 +50,7 @@
     gap: 56px;
     align-items: center;
     justify-content: center;
-    padding: 40px 32px;
+    padding: 16px 32px;
   }
   .guide h1 {
     font-family: var(--display);
@@ -105,7 +105,7 @@
 
   /* ---------- Phone ---------- */
   .phone {
-    width: 390px; height: 812px; border-radius: 52px; background: #0B0F0D; padding: 12px;
+    width: 390px; height: min(812px, calc(100vh - 32px)); border-radius: 52px; background: #0B0F0D; padding: 12px;
     box-shadow: 0 40px 80px -30px rgba(15,26,20,0.45), 0 0 0 1px rgba(255,255,255,0.04) inset;
   }
   .screen {
@@ -389,9 +389,11 @@
   // ---------- Demo data ----------
   const COACH = "Coach Daniels";
   const ROSTER = [
-    { n: 1, name: "Ava Brooks" }, { n: 4, name: "Sofia Alvarez" }, { n: 7, name: "Emma Rossi" },
-    { n: 9, name: "Isla Novak" }, { n: 11, name: "Lily Okafor" }, { n: 12, name: "Zoe Martin" },
-    { n: 14, name: "Maya Chen" }, { n: 21, name: "Nora Patel" }, { n: 23, name: "Grace Kim" },
+    { n: 1, name: "Ava Brooks", pos: "Goalkeeper", seen: "6 clips" }, { n: 4, name: "Sofia Alvarez", pos: "Defender", seen: "3 clips" },
+    { n: 7, name: "Emma Rossi", pos: "Midfield", seen: "5 clips" }, { n: 9, name: "Isla Novak", pos: "Forward", seen: "7 clips" },
+    { n: 11, name: "Lily Okafor", pos: "Goalkeeper", seen: "2 clips" }, { n: 12, name: "Zoe Martin", pos: "Midfield", seen: "4 clips" },
+    { n: 14, name: "Maya Chen", pos: "Forward", seen: "5 clips" }, { n: 21, name: "Nora Patel", pos: "Midfield", seen: "3 clips" },
+    { n: 23, name: "Grace Kim", pos: "Defender", seen: "2 clips" },
   ];
   const byNum = n => ROSTER.find(p => p.n === n);
 
@@ -562,7 +564,7 @@
       const p = byNum(n);
       return `<button class="cand" data-act="assign" data-n="${n}" aria-label="It's ${esc(p.name)}, number ${n}">
         <span class="num">${n}</span>
-        <span><span class="nm">${esc(p.name)}</span><br><span class="sub">#${n}</span></span>
+        <span><span class="nm">${esc(p.name)}</span><br><span class="sub">${esc(p.pos)} · ${p.seen}</span></span>
       </button>`;
     }).join("");
     return `
@@ -591,7 +593,7 @@
             <button class="btn btn-ghost press" data-act="other">Someone else</button>
             <button class="btn btn-ghost press" data-act="none">Not our player</button>
           </div>
-          <p class="deadline">Not sure? Skip it and the clip stays out of every reel.<br>Unchecked clips are left out at Sun 5:30 pm.</p>
+          <p class="deadline">Not sure? Leave it. Clips nobody checks by <b>Sun 5:30 pm</b><br>stay out of every reel, so no kid gets the wrong clip.</p>
         </div>
       </div>`;
   }
@@ -692,7 +694,15 @@
     picked?.classList.add("picked");
     const next = () => { render(false); };
     if (body && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setTimeout(() => { body.classList.add("swap-out"); body.addEventListener("animationend", next, { once: true }); }, picked ? 140 : 0);
+      let done = false;
+      const go = () => { if (!done) { done = true; next(); } };
+      setTimeout(() => {
+        body.classList.remove("swap-in");
+        void body.offsetWidth;
+        body.classList.add("swap-out");
+        body.addEventListener("animationend", go, { once: true });
+        setTimeout(go, 260);               // fallback if animationend never fires
+      }, picked ? 140 : 0);
     } else next();
     // keep badges in sync immediately
     const p = pending().length;
