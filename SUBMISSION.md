@@ -27,7 +27,7 @@ The wrong-kid tagging error shows up in three separate materials (tickets, the a
 
 | Rank | Build | Evidence | Size |
 |---|---|---|---|
-| **1** | **Roster tagging confidence check for look-alike jersey numbers.** When the model is unsure, or two roster numbers are easy to confuse (1/11, 4/14, 12/21), the clip goes to the coach for a one-tap confirm before reels and the recap are built. Parents get a "Not my kid" button on every clip. | 3 of 5 tickets across 3 clubs incl. Ridgeline; analytics names wrong-kid thumbnails as a cause of the ~30% unopened reels; Carla says reels drive her renewals | Medium |
+| **1** | **Roster tagging confidence check for look-alike jersey numbers.** When the model is unsure, or two roster numbers are easy to confuse (1/11, 4/14, 12/21), the clip goes to the coach for a one-tap confirm before reels and the recap are built. If a wrong clip still reaches a family, the parent taps "Wrong player?", picks the right kid from the roster photos, and the fix goes to the coach. | 3 of 5 tickets across 3 clubs incl. Ridgeline; analytics names wrong-kid thumbnails as a cause of the ~30% unopened reels; Carla says reels drive her renewals | Medium |
 | 2 | **Send reel notifications at a family-friendly local hour** (e.g. 7:30 pm in the club's time zone), not whenever processing finishes. | Analytics names late-night delivery as the other main cause of unopened reels | Small |
 | 3 | **Fix the headline metric.** Report Share Rate over all generated reels (~64% today) alongside the opened-only number, and add "wrong-kid reports per 1,000 clips". | Product Health excludes 30% of reels; we cannot see the problem we are fixing | Small, analytics only |
 | 4 | Watermark missing on camera-roll saves | One coach ticket, self-described as not urgent | Small bug, backlog |
@@ -61,14 +61,15 @@ The wrong-kid tagging error shows up in three separate materials (tickets, the a
 SidelineReel reads a jersey number from footage and matches it to the roster. When two roster numbers look alike (1 and 11, 4 and 14, 12 and 21), it sometimes puts one kid's clip in another kid's reel. Three clubs reported it this week. A wrong clip also becomes the reel thumbnail, which the analytics team links to reels that are never opened.
 
 ### Outcome
-- Wrong-kid clips reach families rarely, and when one does, the family can remove it in one tap.
+- Wrong-kid clips reach families rarely, and when one does, the parent can point to the right kid in a few taps and the clip moves to the right reel.
+- Every confirmed answer becomes a labelled example, so the tagging model improves on exactly the numbers it confuses.
 - **Primary metric:** wrong-kid reports per 1,000 clips delivered. Target: down 80% within 4 weeks of launch at pilot clubs.
 - **Secondary:** share of generated reels opened (today ~70%), and Share Rate over all generated reels (today ~64%).
 - **Guardrail:** median clips per kid per week does not drop more than 10% (we fix accuracy by asking, not by deleting).
 
 ### Users
 - **Coach:** confirms unsure clips. Has 2 minutes on a phone, often at the field.
-- **Parent:** watches and shares the reel; reports a wrong clip.
+- **Parent:** watches and shares the reel; suggests the right kid when a clip is wrong.
 
 ### How it works
 1. After footage is processed, each detected clip has a roster match and a confidence score (0–1) from the existing tagging model.
@@ -78,14 +79,17 @@ SidelineReel reads a jersey number from footage and matches it to the roster. Wh
 3. Clips marked Needs check are **held out** of personal reels, thumbnails and the auto-recap until resolved.
 4. The coach gets one notification per game: "3 clips need a quick check before reels go out." The check screen shows the clip, a zoomed crop of the jersey, and the two most likely players by name and number. One tap assigns it. Other options: "Someone else on the roster" (pick from list) and "Not our player / no one".
 5. When the queue is empty, or at the **review deadline** (24 hours after upload, or 2 hours before the scheduled recap, whichever comes first), reels are built. Clips still unresolved at the deadline are **left out**, never guessed.
-6. Every clip in a parent's reel has a **"Not my kid"** action. Tapping it removes the clip from that reel immediately, sends it to the coach's queue, and logs a wrong-kid report.
-7. Coach answers are saved as labelled examples for the tagging team.
+6. Every clip in a parent's reel has a **"Wrong player?"** action. It opens the clip, a jersey close-up and the team's **roster photos** (the photos clubs already collect at registration), with look-alike numbers shown first. The parent picks the kid they see, or "It's not my kid, but I'm not sure who". The clip leaves their child's reel at once, and the suggestion goes to the coach's queue with the parent's pick highlighted.
+7. The coach confirms or changes the suggestion in one tap. A confirmed clip moves to the right kid's reel, and the parent sees the outcome.
+8. Every coach answer, from the check queue or a parent fix, is saved as a labelled example (clip, jersey crop, model's read, confirmed player) for the tagging team. Look-alike pairs that keep producing fixes feed back into the Needs check rules for that club.
 
 ### In scope
 - Needs check rules (confidence threshold + look-alike pairs) and holding those clips back
 - Coach confirmation screen (mobile first) and per-game notification
 - Review deadline with leave-out fallback
-- "Not my kid" on parent reels, with instant removal
+- "Wrong player?" on parent reels: pick the right kid from roster photos, instant removal from their child's reel, coach confirms
+- Roster photos shown to that team's coach and families only, as a way for people to recognise kids
+- Labelled-example logging from every coach answer
 - Thumbnail chosen only from confirmed or high-confidence clips
 - Metrics and dashboard: wrong-kid reports per 1,000 clips; Share Rate over all generated reels; queue completion rate
 
@@ -94,11 +98,12 @@ SidelineReel reads a jersey number from footage and matches it to the roster. Wh
 - Face recognition or any biometric ID of minors
 - Livestreaming, Reel Editor changes, app icon, watermark bug
 - Notification send-time change (ranked #2, separate small release)
-- Parents reassigning a clip to another kid (parents can only remove; coaches assign)
+- Parents moving a clip into another kid's reel directly (parents suggest; the coach confirms)
+- Automated face matching from roster photos. Photos are for people to recognise kids. Using them to train face recognition on minors would need explicit parental consent and a separate privacy review
 
 ### Where a human stays in the loop
 - **The coach decides every unsure match.** The system never picks between two look-alike kids on its own.
-- **Parents can veto** any clip in their own child's reel.
+- **Parents can correct** any clip in their own child's reel by pointing to the right kid; the coach confirms before it moves.
 - **When nobody answers, the system leaves the clip out** rather than guessing.
 
 ### Acceptance criteria
@@ -109,9 +114,11 @@ SidelineReel reads a jersey number from footage and matches it to the roster. Wh
 5. The coach check screen shows the clip, a jersey crop, and the two top candidates with name and number; assigning takes one tap and the next clip loads without a page reload.
 6. "Someone else" lets the coach pick any rostered player; "Not our player" removes the clip from all reels.
 7. At the review deadline, unresolved clips are excluded and reels are built from the rest; the coach sees "2 clips were left out" with a link to resolve them, and resolving later adds the clip to the next reel update.
-8. A parent tapping "Not my kid" removes that clip from their child's reel within 5 seconds, adds it to the coach's queue, and increments wrong-kid reports.
+8. A parent tapping "Wrong player?" sees the clip, a jersey close-up and the roster photos with look-alike numbers first. Choosing a kid and sending removes the clip from their child's reel within 5 seconds, adds it to the coach's queue with "Parent's pick" on the suggested kid, and counts one wrong-kid report.
 9. Reel thumbnails are only drawn from clips that are coach-confirmed or above threshold with no look-alike.
 10. One notification per game per coach, not one per clip.
+11. When the coach confirms a parent's fix, the clip appears in the confirmed kid's next reel update and the parent who sent it sees the result.
+12. Every coach answer is stored as a labelled example with the clip id, jersey crop, model read, confidence and confirmed player.
 
 ### Top two ways this could fail after launch, and what catches it
 
@@ -133,9 +140,9 @@ The prototype covers the core flow of the spec in three steps, from the coach's 
 |---|---|---|
 | 1 | **Coach: This week** | One notification per game: "3 clips need your check", with the deadline and the rule that unchecked clips are left out, never guessed (criteria 7, 10) |
 | 2 | **Coach: Who is this?** | The clip, a jersey close-up, what the model read and how sure it was, why it was flagged ("#4 and #14 are both on your roster"), and the two most likely kids. One tap assigns; "Someone else" opens the roster; "Not our player" removes it (criteria 1, 5, 6) |
-| 3 | **Parent: Maya's highlights** | Her goal appears only after the coach confirms it, with a "Checked by Coach Daniels" tag; before that, "1 more clip is waiting" (criterion 4). "Not Maya?" on any clip removes it at once with Undo and sends it back to the coach marked "Flagged by parent" (criterion 8) |
+| 3 | **Parent: Maya's highlights** | Her goal appears only after the coach confirms it, with a "Checked by Coach Daniels" tag; before that, "1 more clip is on its way" (criterion 4). "Wrong player?" opens the roster photos with look-alike numbers first; the parent picks Sofia #4, the clip leaves Maya's reel with Undo, and the coach sees "Parent's pick" and confirms in one tap (criteria 8, 11) |
 
-The demo data uses the exact mix-ups from the support tickets: 14 read as 4, 1 vs 11, and swapped digits (12 vs 21). The fourth clip shows failure mode 2 from the spec: the model was 93% sure and wrong, and the parent report is what catches it.
+The demo data uses the exact mix-ups from the support tickets: 14 read as 4, 1 vs 11, and swapped digits (12 vs 21). The fourth clip shows failure mode 2 from the spec: the model was 93% sure and wrong, and the parent's fix is what catches it. The coach's "All clear" screen shows how many answers went to the tagging model.
 
 Built with Claude Code as a single HTML file (no framework, no build step), hosted on GitHub Pages. Checked in Chrome at desktop, 390px and 360px widths, with every path clicked through, including Undo and Reset.
 
@@ -147,4 +154,4 @@ I used Claude Code throughout. It read the five materials side by side and point
 
 What I kept human: the ranking itself, the call to say no to livestreaming for our biggest account, what we offer Carla instead, and the pushback answers. Those are judgment calls about people and risk, and they are the part of this job I would be accountable for.
 
-What I checked or rejected: the first build of the prototype had a bug where the coach's screen froze after picking a kid, because two CSS animations clashed. The deadline text also mentioned a "Skip" button that didn't exist. I caught both by clicking through every path before shipping. I also chose not to include face recognition, the obvious technical fix for jersey mix-ups: it means biometric data on children, and a coach confirming a clip is cheaper, safer and fast enough.
+What I checked or rejected: the first build of the prototype had a bug where the coach's screen froze after picking a kid, because two CSS animations clashed. The deadline text also mentioned a "Skip" button that didn't exist. I caught both by clicking through every path before shipping. The first parent flow was a plain "Not my kid" button. I replaced it: removing a clip without saying who it is gives nobody a fix and teaches the model nothing, so the parent now picks the right kid from roster photos and the coach confirms. I also kept those photos for people only and left automated face matching of children out of scope; that needs parental consent and a privacy review, and the coach check fixes the problem without it.
