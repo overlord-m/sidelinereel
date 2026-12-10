@@ -1,4 +1,810 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SidelineReel prototype</title></head>
-<body><h1>SidelineReel</h1><p>Prototype coming soon. Built for the <a href="https://ajaia.ai">Ajaia</a> Product Manager assessment.</p></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F1A14">
+<title>SidelineReel · Jersey check prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #E9ECE4;
+    --ink: #0F1A14;
+    --ink-2: #33413A;
+    --muted: #66746C;
+    --line: #DCE2DA;
+    --card: #FFFFFF;
+    --pitch: #134E37;
+    --pitch-2: #0E3D2B;
+    --lime: #D4F55B;
+    --orange: #F2652D;
+    --orange-soft: #FFF1EA;
+    --green-soft: #EAF6EE;
+    --green: #1F8A55;
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+    --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+    --ui: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; }
+  body {
+    font-family: var(--ui);
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; touch-action: manipulation; }
+  button:focus-visible, a:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; border-radius: 10px; }
+  .press { transition: transform 140ms var(--ease-out), background-color 160ms ease, box-shadow 160ms ease; }
+  .press:active { transform: scale(0.97); }
+
+  /* ---------- Page layout ---------- */
+  .page {
+    min-height: 100%;
+    display: grid;
+    grid-template-columns: minmax(300px, 420px) auto;
+    gap: 56px;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 32px;
+  }
+  .guide h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: 44px;
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+    margin: 10px 0 14px;
+    text-transform: uppercase;
+  }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--pitch);
+  }
+  .eyebrow i { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); display: inline-block; }
+  .guide p.lede { font-size: 16px; line-height: 1.55; color: var(--ink-2); margin: 0 0 22px; }
+  .steps { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
+  .steps li {
+    display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start;
+    background: rgba(255,255,255,0.6); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px;
+    font-size: 14px; line-height: 1.45; color: var(--ink-2);
+  }
+  .steps li b { color: var(--ink); }
+  .steps .n {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--ink); color: var(--lime);
+    font-family: var(--display); font-weight: 800; font-size: 17px; display: grid; place-items: center;
+  }
+  .role-switch {
+    display: inline-grid; grid-template-columns: 1fr 1fr; background: #D7DDD3; border-radius: 12px; padding: 4px; position: relative;
+  }
+  .role-switch button {
+    position: relative; z-index: 1; padding: 9px 16px; border-radius: 9px; font-size: 14px; font-weight: 600; color: var(--ink-2);
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 120px;
+    transition: color 160ms ease;
+  }
+  .role-switch button[aria-pressed="true"] { color: var(--ink); }
+  .role-switch .thumb {
+    position: absolute; top: 4px; bottom: 4px; left: 4px; width: calc(50% - 4px); border-radius: 9px; background: #fff;
+    box-shadow: 0 1px 2px rgba(15,26,20,0.12);
+    transition: transform 240ms var(--ease-out);
+  }
+  .role-switch[data-role="parent"] .thumb { transform: translateX(100%); }
+  .badge-dot {
+    min-width: 18px; height: 18px; padding: 0 5px; border-radius: 9px; background: var(--orange); color: #fff;
+    font-size: 11px; font-weight: 700; display: inline-grid; place-items: center;
+  }
+  .guide-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 22px; }
+  .link-btn { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .guide footer { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .guide footer a { color: var(--pitch); font-weight: 600; }
+
+  /* ---------- Phone ---------- */
+  .phone {
+    width: 390px; height: 812px; border-radius: 52px; background: #0B0F0D; padding: 12px;
+    box-shadow: 0 40px 80px -30px rgba(15,26,20,0.45), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  }
+  .screen {
+    position: relative; width: 100%; height: 100%; border-radius: 41px; overflow: hidden; background: #F6F7F3;
+    display: flex; flex-direction: column;
+  }
+  .statusbar {
+    flex: none; height: 46px; padding: 14px 28px 0; display: flex; justify-content: space-between; align-items: center;
+    font-size: 14px; font-weight: 600; color: var(--ink);
+  }
+  .statusbar.dark { color: #fff; }
+  .statusbar .icons { display: flex; gap: 6px; align-items: center; }
+  .statusbar .icons span { display: block; background: currentColor; border-radius: 2px; }
+  .view { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; position: relative; }
+  .view::-webkit-scrollbar { display: none; }
+  .view-enter { animation: viewIn 260ms var(--ease-out); }
+  @keyframes viewIn { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- Shared app UI ---------- */
+  .app-head { padding: 6px 20px 14px; }
+  .app-head .team { font-size: 13px; color: var(--muted); font-weight: 500; }
+  .app-head h2 { font-family: var(--display); font-weight: 800; font-size: 32px; line-height: 1; margin: 4px 0 0; text-transform: uppercase; letter-spacing: -0.005em; }
+  .pad { padding: 0 16px 24px; display: grid; gap: 12px; }
+  .card { background: var(--card); border-radius: 20px; padding: 16px; box-shadow: 0 1px 0 var(--line); }
+  .game-card { background: var(--pitch); color: #fff; border-radius: 22px; padding: 18px; position: relative; overflow: hidden; }
+  .game-card::after {
+    content: ""; position: absolute; right: -40px; top: -40px; width: 160px; height: 160px; border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.12);
+  }
+  .game-card .meta { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; opacity: 0.75; font-weight: 600; }
+  .scoreline { display: flex; align-items: baseline; gap: 10px; margin: 8px 0 14px; font-family: var(--display); font-weight: 800; font-size: 30px; text-transform: uppercase; }
+  .scoreline .score { color: var(--lime); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .stat { background: rgba(255,255,255,0.08); border-radius: 12px; padding: 10px; }
+  .stat b { display: block; font-family: var(--display); font-size: 26px; line-height: 1; font-weight: 800; }
+  .stat span { font-size: 11px; opacity: 0.8; line-height: 1.3; display: block; margin-top: 4px; }
+
+  .alert { background: var(--orange-soft); border: 1px solid #FBD3C1; border-radius: 20px; padding: 16px; }
+  .alert h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.3; }
+  .alert p { margin: 0 0 14px; font-size: 14px; line-height: 1.45; color: var(--ink-2); }
+  .ok { background: var(--green-soft); border: 1px solid #CBE7D5; border-radius: 20px; padding: 16px; }
+  .ok h3 { margin: 0 0 4px; font-size: 16px; }
+  .ok p { margin: 0; font-size: 14px; color: var(--ink-2); line-height: 1.45; }
+
+  .btn {
+    display: flex; width: 100%; align-items: center; justify-content: center; gap: 8px;
+    min-height: 52px; padding: 0 18px; border-radius: 16px; font-weight: 700; font-size: 16px;
+  }
+  .btn-primary { background: var(--ink); color: #fff; }
+  .btn-lime { background: var(--lime); color: var(--ink); }
+  .btn-ghost { background: #EEF1EB; color: var(--ink); }
+  .btn-danger { background: var(--orange); color: #fff; }
+  .btn small { font-weight: 500; opacity: 0.7; font-size: 13px; }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: #1F2D25; }
+    .btn-ghost:hover { background: #E4E9E1; }
+    .cand:hover { border-color: var(--ink); }
+  }
+
+  .rows { display: grid; gap: 0; }
+  .row { display: flex; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 14px; }
+  .row:first-child { border-top: 0; padding-top: 0; }
+  .row .k { flex: 1; color: var(--ink-2); }
+  .row .v { font-weight: 700; font-variant-numeric: tabular-nums; }
+  .section-label { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 6px 4px -2px; }
+
+  /* ---------- Check screen ---------- */
+  .topbar { display: flex; align-items: center; gap: 10px; padding: 4px 12px 10px; }
+  .icon-btn { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: #EEF1EB; }
+  .topbar .title { flex: 1; font-weight: 700; font-size: 15px; }
+  .progress { display: flex; gap: 4px; }
+  .progress span { width: 22px; height: 6px; border-radius: 3px; background: #D5DBD2; transition: background-color 200ms ease; }
+  .progress span.done { background: var(--green); }
+  .progress span.now { background: var(--ink); }
+
+  .clip-stage { margin: 0 16px; border-radius: 20px; overflow: hidden; position: relative; background: var(--pitch-2); aspect-ratio: 16 / 9; }
+  .clip-stage svg { display: block; width: 100%; height: 100%; }
+  .chip-row { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; justify-content: space-between; pointer-events: none; }
+  .chip { background: rgba(11,15,13,0.72); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 9px; border-radius: 999px; backdrop-filter: blur(6px); }
+  .chip.lime { background: var(--lime); color: var(--ink); }
+  .scrub { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 4px; border-radius: 2px; background: rgba(255,255,255,0.25); overflow: hidden; }
+  .scrub i { display: block; height: 100%; width: 100%; background: #fff; transform-origin: left; animation: scrub 3.2s linear infinite; }
+  @keyframes scrub { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+  .why { display: grid; grid-template-columns: 92px 1fr; gap: 12px; align-items: center; margin: 12px 16px 0; background: #fff; border-radius: 18px; padding: 10px; box-shadow: 0 1px 0 var(--line); }
+  .crop { width: 92px; height: 76px; border-radius: 12px; overflow: hidden; background: var(--pitch-2); position: relative; }
+  .crop svg { width: 100%; height: 100%; display: block; }
+  .crop .lbl { position: absolute; left: 6px; bottom: 5px; font-size: 10px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.6); }
+  .why p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+  .why p b { color: var(--ink); }
+  .conf { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--orange); margin-bottom: 4px; }
+  .conf .bar { width: 46px; height: 5px; border-radius: 3px; background: #F6D8CB; overflow: hidden; }
+  .conf .bar i { display: block; height: 100%; background: var(--orange); }
+
+  .ask { padding: 16px 16px 20px; }
+  .ask h3 { margin: 0 0 10px; font-size: 18px; }
+  .cands { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .cand {
+    background: #fff; border: 2px solid var(--line); border-radius: 18px; padding: 14px 12px; text-align: left;
+    display: grid; gap: 10px; min-height: 120px; align-content: space-between;
+    transition: transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease;
+  }
+  .cand:active { transform: scale(0.97); }
+  .cand .num {
+    width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center;
+    font-family: var(--display); font-weight: 800; font-size: 26px; color: #fff; background: var(--pitch);
+  }
+  .cand .nm { font-weight: 700; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
+  .cand .sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .cand.picked { border-color: var(--green); background: var(--green-soft); }
+  .alt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+  .alt .btn { min-height: 46px; font-size: 14px; font-weight: 600; }
+  .deadline { margin-top: 14px; font-size: 12px; color: var(--muted); text-align: center; line-height: 1.5; }
+
+  .swap-out { animation: swapOut 200ms var(--ease-out) forwards; }
+  @keyframes swapOut { to { opacity: 0; transform: translateX(-24px); } }
+  .swap-in { animation: swapIn 260ms var(--ease-out); }
+  @keyframes swapIn { from { opacity: 0; transform: translateX(24px); } }
+
+  /* ---------- Done ---------- */
+  .done-hero { text-align: center; padding: 26px 20px 8px; }
+  .tick { width: 72px; height: 72px; border-radius: 50%; background: var(--green); display: grid; place-items: center; margin: 0 auto 16px; animation: pop 360ms var(--ease-out); }
+  @keyframes pop { from { transform: scale(0.85); opacity: 0; } }
+  .done-hero h2 { font-family: var(--display); text-transform: uppercase; font-size: 34px; line-height: 1; margin: 0 0 8px; }
+  .done-hero p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
+  .answer { display: flex; align-items: center; gap: 10px; }
+  .answer .mini { width: 30px; height: 30px; border-radius: 8px; background: var(--pitch); color: #fff; font-family: var(--display); font-weight: 800; display: grid; place-items: center; font-size: 16px; flex: none; }
+  .answer .mini.x { background: #9AA59E; }
+
+  /* ---------- Parent reel ---------- */
+  .reel-top { background: var(--ink); color: #fff; padding-bottom: 18px; }
+  .reel-top .app-head .team { color: rgba(255,255,255,0.65); }
+  .player { margin: 0 16px; border-radius: 20px; overflow: hidden; position: relative; aspect-ratio: 16 / 9; background: var(--pitch-2); }
+  .player svg { width: 100%; height: 100%; display: block; }
+  .play {
+    position: absolute; inset: 0; margin: auto; width: 64px; height: 64px; border-radius: 50%; background: rgba(255,255,255,0.94);
+    display: grid; place-items: center; box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  }
+  .player .segs { position: absolute; left: 10px; right: 10px; top: 10px; display: flex; gap: 4px; }
+  .player .segs span { flex: 1; height: 3px; border-radius: 2px; background: rgba(255,255,255,0.35); overflow: hidden; }
+  .player .segs span i { display: block; height: 100%; background: #fff; transform-origin: left; transform: scaleX(0); }
+  .player .segs span.full i { transform: scaleX(1); }
+  .player .segs span.run i { animation: seg 2.6s linear forwards; }
+  @keyframes seg { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  .player .cap { position: absolute; left: 12px; bottom: 10px; color: #fff; font-weight: 700; font-size: 14px; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
+  .reel-actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin: 14px 16px 0; }
+  .reel-actions .icon-btn { width: 52px; height: 52px; border-radius: 16px; background: rgba(255,255,255,0.12); color: #fff; }
+
+  .clip-list { display: grid; gap: 10px; }
+  .clip {
+    display: grid; grid-template-columns: 96px 1fr; gap: 12px; align-items: center; background: #fff; border-radius: 18px; padding: 8px;
+    box-shadow: 0 1px 0 var(--line);
+    transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+  }
+  .clip.leaving { opacity: 0; transform: translateX(-16px) scale(0.98); }
+  .clip .th { width: 96px; height: 64px; border-radius: 12px; overflow: hidden; background: var(--pitch-2); }
+  .clip .th svg { width: 100%; height: 100%; display: block; }
+  .clip .t { font-weight: 700; font-size: 15px; }
+  .clip .m { font-size: 12px; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .tag { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 700; color: var(--green); background: var(--green-soft); padding: 3px 7px; border-radius: 999px; }
+  .notme { margin-top: 8px; font-size: 13px; font-weight: 600; color: var(--orange); padding: 6px 10px; margin-left: -10px; border-radius: 10px; }
+  @media (hover: hover) and (pointer: fine) { .notme:hover { background: var(--orange-soft); } }
+  .pending { display: flex; gap: 12px; align-items: center; border: 1.5px dashed #C9D1C6; border-radius: 18px; padding: 14px; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
+  .pending .clock { width: 36px; height: 36px; border-radius: 10px; background: #EEF1EB; display: grid; place-items: center; flex: none; }
+
+  /* ---------- Sheet + toast ---------- */
+  .scrim { position: absolute; inset: 0; background: rgba(11,15,13,0.45); opacity: 0; pointer-events: none; transition: opacity 260ms ease; z-index: 20; }
+  .scrim.on { opacity: 1; pointer-events: auto; }
+  .sheet {
+    position: absolute; left: 0; right: 0; bottom: 0; z-index: 21; background: #fff; border-radius: 28px 28px 0 0;
+    padding: 10px 16px calc(20px + env(safe-area-inset-bottom)); max-height: 82%; overflow-y: auto;
+    transform: translateY(100%); transition: transform 380ms var(--ease-drawer);
+  }
+  .sheet.on { transform: translateY(0); }
+  .grab { width: 40px; height: 5px; border-radius: 3px; background: #D5DBD2; margin: 0 auto 14px; }
+  .sheet h3 { margin: 0 0 6px; font-size: 19px; }
+  .sheet p { margin: 0 0 16px; color: var(--ink-2); font-size: 14px; line-height: 1.5; }
+  .sheet .stack { display: grid; gap: 10px; }
+  .sheet .preview { border-radius: 16px; overflow: hidden; aspect-ratio: 16/9; margin-bottom: 14px; background: var(--pitch-2); }
+  .sheet .preview svg { width: 100%; height: 100%; display: block; }
+  .roster { display: grid; gap: 6px; margin-bottom: 12px; }
+  .roster button { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 14px; background: #F4F6F1; text-align: left; font-weight: 600; font-size: 15px; }
+  .roster button .mini { width: 34px; height: 34px; border-radius: 9px; background: var(--pitch); color: #fff; font-family: var(--display); font-weight: 800; display: grid; place-items: center; font-size: 18px; flex: none; }
+
+  .toast {
+    position: absolute; left: 16px; right: 16px; bottom: 22px; z-index: 30; background: var(--ink); color: #fff; border-radius: 16px;
+    padding: 14px 14px 14px 16px; display: flex; align-items: center; gap: 12px; font-size: 14px; line-height: 1.4;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    transform: translateY(calc(100% + 30px)); opacity: 0;
+    transition: transform 400ms ease, opacity 400ms ease;
+  }
+  .toast.on { transform: translateY(0); opacity: 1; }
+  .toast span { flex: 1; }
+  .toast button { color: var(--lime); font-weight: 700; padding: 6px 8px; border-radius: 8px; }
+
+  .mobile-bar { display: none; }
+
+  /* ---------- Small screens: the phone becomes the page ---------- */
+  @media (max-width: 860px) {
+    .page { display: block; padding: 0; }
+    .guide { display: none; }
+    .phone { width: 100%; height: 100dvh; border-radius: 0; padding: 0; box-shadow: none; }
+    .screen { border-radius: 0; }
+    .statusbar { display: none; }
+    .mobile-bar {
+      display: flex; flex: none; align-items: center; justify-content: space-between; gap: 10px;
+      padding: calc(10px + env(safe-area-inset-top)) 14px 10px; background: #F6F7F3; border-bottom: 1px solid var(--line);
+    }
+    .mobile-bar .role-switch button { min-width: 0; padding: 8px 12px; font-size: 13px; }
+    .mobile-bar .brand { font-family: var(--display); font-weight: 800; text-transform: uppercase; font-size: 18px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; }
+    .sheet, .toast, .clip, .role-switch .thumb { transition-property: opacity !important; }
+    .sheet:not(.on) { visibility: hidden; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Shared SVG filters for the footage mock-ups -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <filter id="blur-soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+    <filter id="blur-motion" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6 0.4"/></filter>
+    <filter id="blur-bg" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8FB7A0"/><stop offset="1" stop-color="#5E8F74"/></linearGradient>
+  </defs>
+</svg>
+
+<div class="page">
+  <section class="guide" aria-label="About this prototype">
+    <span class="eyebrow"><i></i>SidelineReel · Roadmap item #1</span>
+    <h1>Right kid,<br>right reel.</h1>
+    <p class="lede">When two kids on a roster wear look-alike numbers (4 and 14, 1 and 11, 12 and 21), SidelineReel stops guessing. The coach confirms the clip in one tap before reels go out, and parents can pull a wrong clip from their kid's reel instantly.</p>
+    <ol class="steps">
+      <li><span class="n">1</span><span><b>As the coach</b>, check the 3 clips the app wasn't sure about. Each one takes a single tap.</span></li>
+      <li><span class="n">2</span><span><b>Switch to parent</b> and open Maya's reel. Her goal only shows up after the coach confirms it was her.</span></li>
+      <li><span class="n">3</span><span>Tap <b>"Not Maya?"</b> on the breakaway clip. It leaves her reel right away and lands back in the coach's queue.</span></li>
+    </ol>
+    <div class="guide-actions">
+      <div class="role-switch" data-role="coach" role="group" aria-label="View as">
+        <span class="thumb"></span>
+        <button type="button" data-role-btn="coach" aria-pressed="true">Coach <span class="badge-dot" data-coach-badge hidden></span></button>
+        <button type="button" data-role-btn="parent" aria-pressed="false">Parent</button>
+      </div>
+      <button type="button" class="link-btn" data-reset>Reset demo</button>
+    </div>
+    <footer>
+      Prototype for the <a href="https://ajaia.ai" target="_blank" rel="noopener">Ajaia</a> Product Manager assessment by Anudeep Maity.
+      Spec and roadmap: <a href="https://github.com/overlord-m/sidelinereel/blob/main/SUBMISSION.md" target="_blank" rel="noopener">SUBMISSION.md</a>.
+      Demo data only: names, clips and numbers are made up.
+    </footer>
+  </section>
+
+  <div class="phone">
+    <div class="screen" id="screen">
+      <div class="mobile-bar">
+        <span class="brand">SidelineReel</span>
+        <div class="role-switch" data-role="coach" role="group" aria-label="View as">
+          <span class="thumb"></span>
+          <button type="button" data-role-btn="coach" aria-pressed="true">Coach <span class="badge-dot" data-coach-badge hidden></span></button>
+          <button type="button" data-role-btn="parent" aria-pressed="false">Parent</button>
+        </div>
+      </div>
+      <div class="statusbar" id="statusbar">
+        <span>9:41</span>
+        <span class="icons" aria-hidden="true"><span style="width:17px;height:10px"></span><span style="width:15px;height:10px;border-radius:3px"></span><span style="width:24px;height:11px;border-radius:3px"></span></span>
+      </div>
+      <main class="view" id="view" aria-live="polite"></main>
+      <div class="scrim" id="scrim"></div>
+      <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
+      <div class="toast" id="toast" role="status"><span id="toast-msg"></span><button type="button" id="toast-undo">Undo</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // ---------- Demo data ----------
+  const COACH = "Coach Daniels";
+  const ROSTER = [
+    { n: 1, name: "Ava Brooks" }, { n: 4, name: "Sofia Alvarez" }, { n: 7, name: "Emma Rossi" },
+    { n: 9, name: "Isla Novak" }, { n: 11, name: "Lily Okafor" }, { n: 12, name: "Zoe Martin" },
+    { n: 14, name: "Maya Chen" }, { n: 21, name: "Nora Patel" }, { n: 23, name: "Grace Kim" },
+  ];
+  const byNum = n => ROSTER.find(p => p.n === n);
+
+  const BASE_QUEUE = [
+    { id: "q1", event: "Goal", minute: "18:42", read: 4, conf: 0.62, cands: [14, 4], truth: 14,
+      reason: "#4 and #14 are both on your roster.", jersey: "14", look: "hide-first", color: "#E14B3B" },
+    { id: "q2", event: "Save", minute: "27:10", read: 1, conf: 0.71, cands: [1, 11], truth: 11,
+      reason: "#1 and #11 are both on your roster.", jersey: "11", look: "hide-last", color: "#E14B3B" },
+    { id: "q3", event: "Assist", minute: "39:55", read: 21, conf: 0.58, cands: [21, 12], truth: 12,
+      reason: "#12 and #21 use the same digits, swapped.", jersey: "12", look: "motion", color: "#E14B3B" },
+  ];
+  const REPORTED = { id: "r1", event: "Breakaway run", minute: "52:30", read: 14, conf: 0.93, cands: [4, 14], truth: 4,
+      reason: "Maya's parent said this isn't Maya.", jersey: "4", look: "clear", color: "#E14B3B", reported: true };
+
+  const PARENT_CLIPS = [
+    { id: "p-goal", event: "Goal", minute: "18:42", jersey: "14", fromQueue: "q1" },
+    { id: "p1", event: "Shot on target", minute: "31:05", jersey: "14" },
+    { id: "p2", event: "Tackle won", minute: "44:10", jersey: "14" },
+    { id: "p-wrong", event: "Breakaway run", minute: "52:30", jersey: "4", wrong: true },
+  ];
+
+  const fresh = () => ({
+    role: "coach",
+    coachView: "home",           // home | check | done
+    queue: BASE_QUEUE.map(q => ({ ...q })),
+    idx: 0,
+    answers: {},                 // queue id -> roster number | "none"
+    removed: new Set(),          // parent clip ids removed by the parent
+    reportedAdded: false,
+    lastRemoved: null,
+  });
+  let S = fresh();
+
+  // ---------- Footage mock-up (SVG) ----------
+  function scene(num, opts = {}) {
+    const { look = "clear", color = "#E14B3B", vb = "0 0 320 180", event, defender = true } = opts;
+    const d = String(num).split("");
+    let digits = "";
+    const y = 101, size = 26;
+    if (d.length === 1) {
+      digits = `<text x="160" y="${y}" font-size="${size}" ${look === "motion" ? 'filter="url(#blur-motion)"' : ""}>${d[0]}</text>`;
+    } else {
+      const xs = [152, 168];
+      digits = d.map((ch, i) => {
+        let f = "";
+        if (look === "hide-first" && i === 0) f = 'filter="url(#blur-soft)" opacity="0.35"';
+        if (look === "hide-last" && i === 1) f = 'filter="url(#blur-soft)" opacity="0.4"';
+        if (look === "motion") f = 'filter="url(#blur-motion)"';
+        return `<text x="${xs[i]}" y="${y}" font-size="${size}" ${f}>${ch}</text>`;
+      }).join("");
+    }
+    // An arm crossing the jersey hides part of the number on "hide-*" clips
+    const arm = look === "hide-first"
+      ? `<path d="M128 74 Q146 88 156 94" stroke="#E9B98F" stroke-width="9" stroke-linecap="round" fill="none"/>`
+      : look === "hide-last"
+      ? `<path d="M192 74 Q174 88 166 94" stroke="#E9B98F" stroke-width="9" stroke-linecap="round" fill="none"/>`
+      : `<path d="M140 74 Q128 92 124 108" stroke="#E9B98F" stroke-width="8" stroke-linecap="round" fill="none"/><path d="M180 74 Q192 92 197 106" stroke="#E9B98F" stroke-width="8" stroke-linecap="round" fill="none"/>`;
+    const stripes = Array.from({ length: 8 }, (_, i) =>
+      `<rect x="${i * 40}" y="40" width="40" height="140" fill="${i % 2 ? "#2F7A52" : "#2A714B"}"/>`).join("");
+    const def = defender ? `
+      <g filter="url(#blur-bg)" opacity="0.85">
+        <circle cx="62" cy="70" r="9" fill="#C9966F"/><rect x="50" y="80" width="24" height="30" rx="6" fill="#2D5BD1"/>
+        <rect x="52" y="110" width="8" height="26" fill="#1C2C55"/><rect x="64" y="110" width="8" height="26" fill="#1C2C55"/>
+      </g>
+      <g filter="url(#blur-bg)" opacity="0.7">
+        <circle cx="262" cy="64" r="8" fill="#8C5B3F"/><rect x="251" y="73" width="22" height="27" rx="6" fill="${color}"/>
+        <rect x="253" y="100" width="7" height="24" fill="#222"/><rect x="264" y="100" width="7" height="24" fill="#222"/>
+      </g>` : "";
+    return `<svg viewBox="${vb}" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="320" height="40" fill="url(#sky)"/>
+      <rect y="34" width="320" height="8" fill="#DCE6DD" opacity="0.6"/>
+      ${stripes}
+      <path d="M0 150 L320 120" stroke="rgba(255,255,255,0.55)" stroke-width="2"/>
+      <ellipse cx="236" cy="150" rx="70" ry="16" fill="none" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+      ${def}
+      <ellipse cx="160" cy="166" rx="28" ry="5" fill="rgba(0,0,0,0.25)"/>
+      <rect x="146" y="124" width="10" height="38" rx="4" fill="#E9B98F"/>
+      <rect x="164" y="124" width="10" height="38" rx="4" fill="#E9B98F"/>
+      <rect x="145" y="140" width="12" height="14" fill="#F4F4F4"/><rect x="163" y="140" width="12" height="14" fill="#F4F4F4"/>
+      <rect x="142" y="110" width="36" height="20" rx="5" fill="#16211B"/>
+      <rect x="138" y="68" width="44" height="46" rx="10" fill="${color}"/>
+      <g font-family="Barlow Condensed, Arial Narrow, sans-serif" font-weight="800" fill="#FFFFFF" text-anchor="middle">${digits}</g>
+      ${arm}
+      <circle cx="160" cy="54" r="13" fill="#E9B98F"/>
+      <path d="M147 50 Q160 34 173 50 Q166 44 160 45 Q152 44 147 50Z" fill="#3B2416"/>
+      <circle cx="198" cy="160" r="7" fill="#fff"/><path d="M194 157 l4 3 4 -3 M198 160 v5" stroke="#222" stroke-width="1.2" fill="none"/>
+    </svg>`;
+  }
+  const crop = (q) => scene(q.jersey, { look: q.look, color: q.color, vb: "128 62 64 52", defender: false });
+
+  // ---------- Helpers ----------
+  const $ = s => document.querySelector(s);
+  const view = $("#view");
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const pending = () => S.queue.filter(q => !(q.id in S.answers));
+  const ICON = {
+    back: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
+    check: '<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    play: '<svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="#0F1A14"/></svg>',
+    pause: '<svg width="22" height="22" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1" fill="#0F1A14"/><rect x="14" y="5" width="4" height="14" rx="1" fill="#0F1A14"/></svg>',
+    share: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>',
+    dl: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
+    clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#33413A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    shield: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  };
+
+  function render(anim = true) {
+    // role switches + coach badge
+    document.querySelectorAll(".role-switch").forEach(el => el.dataset.role = S.role);
+    document.querySelectorAll("[data-role-btn]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.roleBtn === S.role)));
+    const p = pending().length;
+    document.querySelectorAll("[data-coach-badge]").forEach(b => { b.hidden = p === 0; b.textContent = p; });
+    $("#statusbar").classList.toggle("dark", S.role === "parent");
+    $("#screen").style.background = S.role === "parent" ? "#F6F7F3" : "#F6F7F3";
+
+    let html = "";
+    if (S.role === "coach") {
+      html = S.coachView === "check" ? coachCheck() : S.coachView === "done" ? coachDone() : coachHome();
+    } else {
+      html = parentReel();
+    }
+    view.innerHTML = html;
+    if (anim) { view.classList.remove("view-enter"); void view.offsetWidth; view.classList.add("view-enter"); }
+    view.scrollTop = 0;
+  }
+
+  // ---------- Coach: home ----------
+  function coachHome() {
+    const left = pending();
+    const confirmed = BASE_QUEUE.filter(q => typeof S.answers[q.id] === "number").length;
+    const alert = left.length ? `
+      <div class="alert">
+        <h3>${left.length === 1 && left[0].reported ? "A parent flagged 1 clip" : `${left.length} clip${left.length > 1 ? "s" : ""} need${left.length > 1 ? "" : "s"} your check`}</h3>
+        <p>${left.some(q => q.reported) ? "Maya's parent says a clip in her reel isn't her. It's out of her reel until you say who it is." : "We weren't sure which kid these are. Reels go out <b>Sunday 7:30 pm</b>. Anything you don't check is left out, never guessed."}</p>
+        <button class="btn btn-primary press" data-act="start">Check ${left.length} clip${left.length > 1 ? "s" : ""} <small>· about ${Math.max(1, Math.round(left.length * 15 / 60))} min</small></button>
+      </div>` : `
+      <div class="ok"><h3>Nothing to check</h3><p>Every clip from this game has a confirmed player. Reels go out Sunday 7:30 pm.</p></div>`;
+    return `
+      <div class="app-head"><div class="team">Ridgeline U12 Girls · ${COACH}</div><h2>This week</h2></div>
+      <div class="pad">
+        <div class="game-card">
+          <div class="meta">Week 6 · Sat Dec 5 · Footage processed</div>
+          <div class="scoreline">vs Lakeside FC <span class="score">3–2</span></div>
+          <div class="stats">
+            <div class="stat"><b>44</b><span>highlight clips found</span></div>
+            <div class="stat"><b>${41 + confirmed}</b><span>matched to a player</span></div>
+            <div class="stat"><b>15</b><span>families get a reel</span></div>
+          </div>
+        </div>
+        ${alert}
+        <div class="section-label">Why some clips need a check</div>
+        <div class="card rows">
+          <div class="row"><span class="k">Look-alike numbers on your roster</span><span class="v">1 · 11 · 4 · 14 · 12 · 21</span></div>
+          <div class="row"><span class="k">We only ask when we're under 85% sure or numbers look alike</span></div>
+        </div>
+      </div>`;
+  }
+
+  // ---------- Coach: check ----------
+  function coachCheck() {
+    const left = pending();
+    if (!left.length) { S.coachView = "done"; return coachDone(); }
+    const q = left[0];
+    const total = S.queue.length;
+    const doneCount = total - left.length;
+    const dots = S.queue.map((x, i) => `<span class="${x.id in S.answers ? "done" : i === doneCount ? "now" : ""}"></span>`).join("");
+    const cands = q.cands.map(n => {
+      const p = byNum(n);
+      return `<button class="cand" data-act="assign" data-n="${n}" aria-label="It's ${esc(p.name)}, number ${n}">
+        <span class="num">${n}</span>
+        <span><span class="nm">${esc(p.name)}</span><br><span class="sub">#${n}</span></span>
+      </button>`;
+    }).join("");
+    return `
+      <div class="topbar">
+        <button class="icon-btn press" data-act="home" aria-label="Back">${ICON.back}</button>
+        <span class="title">Clip ${doneCount + 1} of ${total}</span>
+        <span class="progress" aria-hidden="true">${dots}</span>
+      </div>
+      <div id="check-body" class="swap-in">
+        <div class="clip-stage">
+          ${scene(q.jersey, { look: q.look, color: q.color })}
+          <div class="chip-row"><span class="chip">${q.event} · ${q.minute}</span>${q.reported ? '<span class="chip lime">Flagged by parent</span>' : '<span class="chip">vs Lakeside FC</span>'}</div>
+          <div class="scrub"><i></i></div>
+        </div>
+        <div class="why">
+          <div class="crop">${crop(q)}<span class="lbl">Jersey close-up</span></div>
+          <div>
+            ${q.reported ? "" : `<div class="conf">We read #${q.read} · ${Math.round(q.conf * 100)}% sure <span class="bar"><i style="width:${q.conf * 100}%"></i></span></div>`}
+            <p>${q.reported ? `<b>We tagged this as #${q.read}.</b> ` : ""}${esc(q.reason)}</p>
+          </div>
+        </div>
+        <div class="ask">
+          <h3>Who is this?</h3>
+          <div class="cands">${cands}</div>
+          <div class="alt">
+            <button class="btn btn-ghost press" data-act="other">Someone else</button>
+            <button class="btn btn-ghost press" data-act="none">Not our player</button>
+          </div>
+          <p class="deadline">Not sure? Skip it and the clip stays out of every reel.<br>Unchecked clips are left out at Sun 5:30 pm.</p>
+        </div>
+      </div>`;
+  }
+
+  // ---------- Coach: done ----------
+  function coachDone() {
+    const rows = S.queue.filter(q => q.id in S.answers).map(q => {
+      const a = S.answers[q.id];
+      const who = a === "none" ? "Left out of all reels" : `${esc(byNum(a).name)}`;
+      return `<div class="row answer"><span class="mini ${a === "none" ? "x" : ""}">${a === "none" ? "–" : a}</span><span class="k">${q.event} · ${q.minute}${q.reported ? " (flagged)" : ""}</span><span class="v">${who}</span></div>`;
+    }).join("");
+    return `
+      <div class="done-hero">
+        <div class="tick">${ICON.check}</div>
+        <h2>All clear</h2>
+        <p>Every clip now goes to the right kid's reel.<br>Reels and the team recap go out <b>Sunday 7:30 pm</b>.</p>
+      </div>
+      <div class="pad">
+        <div class="section-label">What you confirmed</div>
+        <div class="card rows">${rows}</div>
+        <button class="btn btn-lime press" data-act="to-parent">See Maya's reel as her parent</button>
+        <button class="btn btn-ghost press" data-act="home">Back to this week</button>
+      </div>`;
+  }
+
+  // ---------- Parent: reel ----------
+  function parentReel() {
+    const goalAnswer = S.answers.q1;
+    const clips = PARENT_CLIPS.filter(c => {
+      if (S.removed.has(c.id)) return false;
+      if (c.fromQueue) return goalAnswer === 14;        // only after the coach confirms it was Maya
+      return true;
+    });
+    const waiting = !("q1" in S.answers);
+    const list = clips.map(c => `
+      <div class="clip" data-clip="${c.id}">
+        <div class="th">${scene(c.jersey, { look: "clear", defender: false })}</div>
+        <div>
+          <div class="t">${c.event}</div>
+          <div class="m">${c.minute} · vs Lakeside FC ${c.fromQueue ? `<span class="tag">${ICON.shield} Checked by ${COACH}</span>` : ""}</div>
+          <button class="notme" data-act="notme" data-id="${c.id}">Not Maya?</button>
+        </div>
+      </div>`).join("");
+    const pend = waiting ? `
+      <div class="pending"><span class="clock">${ICON.clock}</span><span><b>1 more clip is waiting.</b> ${COACH} is confirming it's Maya before it joins her reel.</span></div>` : "";
+    const heroJersey = clips[0] ? clips[0].jersey : "14";
+    return `
+      <div class="reel-top">
+        <div class="app-head"><div class="team">Ridgeline U12 Girls · Week 6</div><h2>Maya's highlights</h2></div>
+        <div class="player" id="player">
+          ${scene(heroJersey, { look: "clear" })}
+          <div class="segs">${clips.map(() => "<span><i></i></span>").join("")}</div>
+          <button class="play press" data-act="play" aria-label="Play Maya's reel">${ICON.play}</button>
+          <span class="cap">${clips.length} clip${clips.length === 1 ? "" : "s"} · ${clips.length * 9}s</span>
+        </div>
+        <div class="reel-actions">
+          <button class="btn btn-lime press" data-act="share">${ICON.share} Share Maya's reel</button>
+          <button class="icon-btn press" data-act="save" aria-label="Save to camera roll">${ICON.dl}</button>
+        </div>
+      </div>
+      <div class="pad" style="padding-top:16px">
+        <div class="section-label">In this reel</div>
+        <div class="clip-list">${list || '<div class="card" style="font-size:14px;color:var(--ink-2)">No clips in Maya\'s reel yet.</div>'}</div>
+        ${pend}
+      </div>`;
+  }
+
+  // ---------- Sheet + toast ----------
+  const sheet = $("#sheet"), scrim = $("#scrim"), toast = $("#toast");
+  let lastFocus = null, toastTimer = null;
+  function openSheet(html) {
+    lastFocus = document.activeElement;
+    sheet.innerHTML = `<div class="grab" aria-hidden="true"></div>${html}`;
+    sheet.classList.add("on"); scrim.classList.add("on");
+    setTimeout(() => sheet.querySelector("button")?.focus({ preventScroll: true }), 60);
+  }
+  function closeSheet() {
+    sheet.classList.remove("on"); scrim.classList.remove("on");
+    lastFocus?.focus?.({ preventScroll: true });
+  }
+  function showToast(msg, undo) {
+    clearTimeout(toastTimer);
+    $("#toast-msg").textContent = msg;
+    const u = $("#toast-undo");
+    u.hidden = !undo; u.onclick = () => { undo(); hideToast(); };
+    toast.classList.add("on");
+    toastTimer = setTimeout(hideToast, 4200);
+  }
+  function hideToast() { toast.classList.remove("on"); }
+
+  // ---------- Actions ----------
+  function assign(value) {
+    const q = pending()[0];
+    if (!q) return;
+    S.answers[q.id] = value;
+    const body = $("#check-body");
+    const picked = view.querySelector(`.cand[data-n="${value}"]`);
+    picked?.classList.add("picked");
+    const next = () => { render(false); };
+    if (body && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTimeout(() => { body.classList.add("swap-out"); body.addEventListener("animationend", next, { once: true }); }, picked ? 140 : 0);
+    } else next();
+    // keep badges in sync immediately
+    const p = pending().length;
+    document.querySelectorAll("[data-coach-badge]").forEach(b => { b.hidden = p === 0; b.textContent = p; });
+  }
+
+  function reportClip(id) {
+    const c = PARENT_CLIPS.find(x => x.id === id);
+    openSheet(`
+      <h3 id="sheet-title">Is this not Maya?</h3>
+      <div class="preview">${scene(c.jersey, { look: "clear" })}</div>
+      <p>We'll take this ${c.event.toLowerCase()} out of Maya's reel now and ask ${COACH} who it is. Nobody else sees that you flagged it.</p>
+      <div class="stack">
+        <button class="btn btn-danger press" data-act="confirm-remove" data-id="${id}">Remove from Maya's reel</button>
+        <button class="btn btn-ghost press" data-act="close">Keep it, it's Maya</button>
+      </div>`);
+  }
+
+  function removeClip(id) {
+    closeSheet();
+    const el = view.querySelector(`[data-clip="${id}"]`);
+    const finish = () => {
+      S.removed.add(id);
+      S.lastRemoved = id;
+      if (id === "p-wrong" && !S.reportedAdded) { S.queue.push({ ...REPORTED }); S.reportedAdded = true; if (S.coachView === "done") S.coachView = "home"; }
+      if (id === "p-goal") { /* parent veto of a coach-confirmed clip goes back to the coach too */ delete S.answers.q1; S.removed.delete(id); S.coachView = "home"; }
+      render(false);
+      showToast(`Removed from Maya's reel. ${COACH} will check who it is.`, () => undoRemove(id));
+    };
+    if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.classList.add("leaving"); setTimeout(finish, 200);
+    } else finish();
+  }
+
+  function undoRemove(id) {
+    if (id === "p-wrong") {
+      S.removed.delete(id);
+      if (S.reportedAdded && !("r1" in S.answers)) { S.queue = S.queue.filter(q => q.id !== "r1"); S.reportedAdded = false; }
+      if (!pending().length && Object.keys(S.answers).length) S.coachView = "done";
+    } else if (id === "p-goal") {
+      S.answers.q1 = 14;
+    } else {
+      S.removed.delete(id);
+    }
+    render(false);
+  }
+
+  function otherSheet() {
+    const q = pending()[0];
+    const list = ROSTER.filter(p => !q.cands.includes(p.n)).map(p =>
+      `<button class="press" data-act="pick" data-n="${p.n}"><span class="mini">${p.n}</span>${esc(p.name)}</button>`).join("");
+    openSheet(`
+      <h3 id="sheet-title">Who is it?</h3>
+      <p>Pick anyone on the Ridgeline U12 Girls roster.</p>
+      <div class="roster">${list}</div>
+      <button class="btn btn-ghost press" data-act="close">Cancel</button>`);
+  }
+
+  let playing = null;
+  function play() {
+    const player = $("#player");
+    if (!player) return;
+    const segs = [...player.querySelectorAll(".segs span")];
+    const btn = player.querySelector(".play");
+    if (playing) { clearTimeout(playing.t); playing = null; segs.forEach(s => s.className = ""); btn.innerHTML = ICON.play; btn.setAttribute("aria-label", "Play Maya's reel"); return; }
+    btn.innerHTML = ICON.pause; btn.setAttribute("aria-label", "Pause");
+    let i = 0;
+    const step = () => {
+      segs.forEach((s, j) => s.className = j < i ? "full" : j === i ? "run" : "");
+      if (i >= segs.length) { playing = null; btn.innerHTML = ICON.play; btn.setAttribute("aria-label", "Replay Maya's reel"); return; }
+      i++;
+      playing = { t: setTimeout(step, 2600) };
+    };
+    step();
+  }
+
+  document.addEventListener("click", e => {
+    const roleBtn = e.target.closest("[data-role-btn]");
+    if (roleBtn) {
+      if (playing) { clearTimeout(playing.t); playing = null; }
+      closeSheet(); hideToast();
+      S.role = roleBtn.dataset.roleBtn;
+      if (S.role === "coach" && S.coachView === "done" && pending().length) S.coachView = "home";
+      render(); return;
+    }
+    if (e.target.closest("[data-reset]")) { closeSheet(); hideToast(); S = fresh(); render(); return; }
+    if (e.target === scrim) { closeSheet(); return; }
+    const a = e.target.closest("[data-act]");
+    if (!a) return;
+    const act = a.dataset.act;
+    if (act === "start") { S.coachView = "check"; render(); }
+    else if (act === "home") { S.coachView = pending().length || !Object.keys(S.answers).length ? "home" : "home"; render(); }
+    else if (act === "assign") assign(Number(a.dataset.n));
+    else if (act === "none") assign("none");
+    else if (act === "other") otherSheet();
+    else if (act === "pick") { closeSheet(); assign(Number(a.dataset.n)); }
+    else if (act === "to-parent") { S.role = "parent"; render(); }
+    else if (act === "notme") reportClip(a.dataset.id);
+    else if (act === "confirm-remove") removeClip(a.dataset.id);
+    else if (act === "close") closeSheet();
+    else if (act === "play") play();
+    else if (act === "share") {
+      const url = location.href.split("#")[0];
+      if (navigator.share) navigator.share({ title: "Maya's highlights · Week 6", url }).catch(() => {});
+      else { navigator.clipboard?.writeText(url).catch(() => {}); showToast("Link to Maya's reel copied. Send it to family."); }
+    }
+    else if (act === "save") showToast("Saved to camera roll with the Ridgeline logo.");
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && sheet.classList.contains("on")) closeSheet(); });
+
+  render();
+})();
+</script>
+</body>
+</html>
