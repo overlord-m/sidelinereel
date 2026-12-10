@@ -30,28 +30,42 @@ The wrong-kid tagging error shows up in three separate materials (tickets, the a
 | **1** | **Roster tagging confidence check for look-alike jersey numbers.** When the model is unsure, or two roster numbers are easy to confuse (1/11, 4/14, 12/21), the clip goes to the coach for a one-tap confirm before reels and the recap are built. If a wrong clip still reaches a family, the parent taps "Wrong player?", picks the right kid from the roster photos, and the fix goes to the coach. | 3 of 5 tickets across 3 clubs incl. Ridgeline; analytics names wrong-kid thumbnails as a cause of the ~30% unopened reels; Carla says reels drive her renewals | Medium |
 | 2 | **Send reel notifications at a family-friendly local hour** (e.g. 7:30 pm in the club's time zone), not whenever processing finishes. | Analytics names late-night delivery as the other main cause of unopened reels | Small |
 | 3 | **Fix the headline metric.** Report Share Rate over all generated reels (~64% today) alongside the opened-only number, and add "wrong-kid reports per 1,000 clips". | Product Health excludes 30% of reels; we cannot see the problem we are fixing | Small, analytics only |
-| 4 | Watermark missing on camera-roll saves | One coach ticket, self-described as not urgent | Small bug, backlog |
-| 5 | All-sports app icon | One ticket, cosmetic | Backlog |
+| **Next bet** | **Livestreaming, starting with discovery now and Ridgeline as the design partner.** The next big thing we pick up once #1 has shipped and the reel numbers are healthy. | Our biggest account ($180k a season) is asking, their board wants it, and grandparents and scouts are a real new audience | Large, scoped after discovery |
+| Backlog | Watermark missing on camera-roll saves | One coach ticket, self-described as not urgent | Small bug |
+| Backlog | All-sports app icon | One ticket, cosmetic | Small |
+
+### Livestreaming: next, but not now
+
+Ridgeline matters. It is our biggest club by a wide margin, $180k a season, and its board is telling us where it wants the product to go. Livestreaming is a promising direction: it reaches people the reels don't (grandparents who can't attend, college scouts) and it could make SidelineReel the place a club's whole season lives. It is the next big thing we pick up.
+
+It is not the thing to build right now, for one reason: **we fix what people already love the app for before we start the next big thing.** Carla's own email says the highlight reels are why half her parents renewed. Those same reels are putting the wrong kid's clip in front of families, including at Ridgeline this week. If we move the team to a large new product while the core one is mis-tagging kids, we risk the reason Ridgeline renews in order to chase a reason it might. Livestreaming is also a different kind of product: real-time video infrastructure, cost per game, and consent and safeguarding for live footage of minors watched by people outside the club. That deserves proper discovery, not a six-week rush to meet a signup date.
+
+So the order is: make the reels right (weeks 1 to 6, before Ridgeline signups), start livestreaming discovery alongside it with Ridgeline's board, then build livestreaming on a foundation families already trust.
 
 ### What I would NOT build next
 
-**Livestreaming (Ridgeline's request).** It is a different product: real-time video infrastructure, per-game bandwidth cost, consent and safeguarding for live footage of minors shown to strangers (college scouts were named), and moderation. It does not use anything SidelineReel is good at, which is finding and cutting moments after the game. One account is asking for it. Ridgeline's own Executive Director says the reels are what renewed her parents, and a Ridgeline parent filed a wrong-kid ticket this week. Building livestreaming would put the product's best engineers on a second product while the first one is sending the wrong kid's clip to families at our biggest club.
-
 **More Reel Editor controls (the survey's top ask).** What parents say and what they do point opposite ways: 58% ask for editing, 6% open the editor, under 1% of those finish. The 90% share rate on auto-recaps shows the value is in the reel arriving done. More controls would serve the fraction of a percent who edit today.
+
+**Livestreaming in the next six weeks.** For the reasons above, it comes next, after the reel fix, and starts with discovery.
 
 ### What we tell Carla and Jamal (concrete, inside six weeks)
 
-1. **A clear no on livestreaming for this season**, said plainly, with the reason: we are putting the next six weeks into making every Ridgeline reel show the right kid.
-2. **A dated commitment instead:** the jersey confirmation ships before Ridgeline signups open, with Ridgeline as the first club on it.
-3. **A number for her board:** a before and after of wrong-kid reports and of reels opened per family at Ridgeline, so she brings evidence to the board meeting, not a roadmap slide.
-4. **If her board needs live viewing this season,** we say SidelineReel works alongside whatever streaming tool they pick and we do not block it. That keeps our roadmap ours and her parents served.
+1. **Honesty about timing.** Livestreaming is on our roadmap as the next big bet, and we will not ship it before Ridgeline's signups. We say why: we are putting the next six weeks into making every Ridgeline reel show the right kid, because the reels are what her parents renewed for.
+2. **A dated commitment on what we will ship:** the jersey confirmation and the fix flow go live before Ridgeline signups open, with Ridgeline as the first club on them.
+3. **A seat at the table on livestreaming:** Ridgeline becomes the design partner. We meet her board in the next two weeks to learn exactly who needs to watch live and why, and we bring back a scoped plan and a realistic timeline.
+4. **A number for her board:** a before and after of wrong-kid reports and of reels opened per family at Ridgeline, so she walks into the board meeting with evidence and a plan, not a slide.
+
+**Draft reply to Carla** (Jamal sends it, I join the call):
+
+> Carla, thank you for being straight with us. Livestreaming is on our roadmap as the next big thing we build, and we'd like Ridgeline to shape it with us: can we meet your board in the next two weeks to hear who needs to watch live and why? What we won't do is rush it out before your signups. Your parents renewed for the highlight reels, and this week one of your families got another child's clip in their daughter's reel. Before signups, we are shipping a fix that has coaches confirm look-alike jersey numbers and lets parents point to the right kid, with Ridgeline first in line. You'll have a before-and-after on reel accuracy to bring to your board, together with our livestreaming plan.
 
 ### If someone pushes back
 
-- **"We lose $180k if we say no."** Ridgeline renewed half its parents on reels, and the reels at Ridgeline are currently mis-tagging kids. Shipping livestreaming in six weeks is not realistic, so a livestream "commitment" would be a promise we miss, which is worse at renewal than a clear no paired with a dated fix she can show her board.
+- **"We lose $180k if we say no."** We are not saying no to livestreaming. We are saying not in the next six weeks. Ridgeline renewed half its parents on reels, and the reels at Ridgeline are mis-tagging kids right now. A livestreaming promise for signups would be a date we miss. A fix she can see, a design-partner seat and a scoped plan give her board more than a slide.
+- **"Then why not build both at once?"** Livestreaming needs the same video and engineering people as the reel fix, and it brings new infrastructure and safeguarding work. Splitting the team would slow the fix that protects the renewal. Discovery for livestreaming can run in parallel because it needs Carla's board and research time, not engineers.
 - **"58% of parents asked for editing. Aren't you ignoring users?"** Survey answers are what people think they want. In the same 90 days fewer than 1 in 1,000 parents finished an edit while 90% of recaps got shared. I am following what parents do.
 - **"Share rate is 92%, so the reels are fine."** That figure leaves out the 30% of reels nobody opens. Over all reels it is about 64%, and the analytics team ties part of that gap to the exact bug ranked first.
-- **What would change my mind:** if Ridgeline's board confirms livestreaming is the deciding factor *and* two or more other large clubs ask for it unprompted, it becomes a discovery project for next season, scoped separately.
+- **What would change my mind on timing:** if discovery shows a small version (for example, one camera, one field, club-only viewers) that reuses the existing sideline cameras without new safeguarding risk, it could start sooner, right after the reel fix ships.
 
 ---
 
@@ -152,6 +166,6 @@ Built with Claude Code as a single HTML file (no framework, no build step), host
 
 I used Claude Code throughout. It read the five materials side by side and pointed out that the wrong-kid bug appears in three of them (tickets, the analytics note, and a Ridgeline parent's ticket), worked out the share rate over all reels (0.92 × 0.70 ≈ 64%), drafted the ranking table and the spec, and built and tested the prototype in Chrome.
 
-What I kept human: the ranking itself, the call to say no to livestreaming for our biggest account, what we offer Carla instead, and the pushback answers. Those are judgment calls about people and risk, and they are the part of this job I would be accountable for.
+What I kept human: the ranking itself, the call to put livestreaming next but not now for our biggest account, how we explain that to Carla, and the pushback answers. Those are judgment calls about people and risk, and they are the part of this job I would be accountable for.
 
 What I checked or rejected: the first build of the prototype had a bug where the coach's screen froze after picking a kid, because two CSS animations clashed. The deadline text also mentioned a "Skip" button that didn't exist. I caught both by clicking through every path before shipping. The first parent flow was a plain "Not my kid" button. I replaced it: removing a clip without saying who it is gives nobody a fix and teaches the model nothing, so the parent now picks the right kid from roster photos and the coach confirms. I also kept those photos for people only and left automated face matching of children out of scope; that needs parental consent and a privacy review, and the coach check fixes the problem without it.
