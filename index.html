@@ -743,7 +743,7 @@
   ];
   const PARENT_CLIPS = [
     { id: "p-goal", event: "Goal", minute: "18:42", jersey: "14", fromQueue: "q1", img: "clips/goal-14" },
-    { id: "p1", event: "Shot on target", minute: "31:05", jersey: "14", img: "clips/shot-14" },
+    { id: "p1", event: "Calls for the ball", short: "Run", minute: "31:05", jersey: "14", img: "clips/shot-14" },
     { id: "p2", event: "Tackle won", minute: "44:10", jersey: "14", img: "clips/tackle-14" },
     { id: "p-wrong", event: "Breakaway run", minute: "52:30", jersey: "4", conf: 0.93, img: "clips/breakaway-4" },
   ];
@@ -937,9 +937,9 @@
     const tryLoad = (key, i = 0) => new Promise(res => {
       if (i >= exts.length) return res();
       const im = new Image();
-      im.onload = () => { IMG[key] = "assets/" + key + exts[i]; res(); };
+      im.onload = () => { IMG[key] = im.src; res(); };
       im.onerror = () => tryLoad(key, i + 1).then(res);
-      im.src = "assets/" + key + exts[i];
+      im.src = "assets/" + key + exts[i] + "?v=3";   // bump to bust cached 404s after adding art
     });
     Promise.all(keys.map(k => tryLoad(k))).then(() => { if (Object.keys(IMG).length && !sheet.classList.contains("on")) render(false); });
   }
@@ -986,7 +986,7 @@
   // Home grid: the three clips that need a check plus three matched with confidence
   function gameTiles() {
     const matched = [
-      { event: "Shot on target", minute: "31:05", n: 14, conf: 0.97, img: "clips/shot-14", jersey: "14" },
+      { event: "Calls for the ball", minute: "31:05", n: 14, conf: 0.97, img: "clips/shot-14", jersey: "14" },
       { event: "Tackle won", minute: "44:10", n: 14, conf: 0.95, img: "clips/tackle-14", jersey: "14" },
       { event: "Breakaway run", minute: "52:30", n: 4, conf: 0.93, img: "clips/breakaway-4", jersey: "4" },
     ];
@@ -1138,7 +1138,7 @@
             <div class="line"></div><div class="half"></div>
             ${PARENT_CLIPS.filter(c => clips.includes(c) || (c.fromQueue && !(c.fromQueue in S.answers))).map(c => {
               const m = parseInt(c.minute), wait = !clips.includes(c);
-              return `<div class="mk${wait ? " wait" : ""}" style="left:${(m / 60) * 100}%"><i></i><span>${c.minute.split(":")[0]}' ${wait ? "checking" : c.event.split(" ")[0]}</span></div>`;
+              return `<div class="mk${wait ? " wait" : ""}" style="left:${(m / 60) * 100}%"><i></i><span>${c.minute.split(":")[0]}' ${wait ? "checking" : c.short || c.event.split(" ")[0]}</span></div>`;
             }).join("")}
           </div>
         </div>
