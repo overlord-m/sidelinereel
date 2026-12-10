@@ -48,7 +48,7 @@
     display: grid;
     grid-template-columns: minmax(300px, 420px) auto;
     gap: 56px;
-    align-items: center;
+    align-items: start;
     justify-content: center;
     padding: 16px 32px;
   }
@@ -100,7 +100,34 @@
   }
   .guide-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 22px; }
   .link-btn { font-size: 14px; font-weight: 600; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
-  .guide footer { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .guide footer { font-size: 12px; color: var(--muted); line-height: 1.6; }
+  /* Product brief panel */
+  .g-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .g-brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--display); font-weight: 800; font-size: 18px; letter-spacing: 0.02em; text-transform: uppercase; color: var(--ink); }
+  .g-mark { width: 22px; height: 22px; border-radius: 6px; background: var(--ink); color: var(--lime); display: grid; place-items: center; }
+  .g-tag { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; color: var(--pitch); background: var(--green-soft); border: 1px solid #CFE6D7; padding: 4px 9px; border-radius: 999px; }
+  .guide h1 { font-family: var(--ui) !important; font-weight: 700 !important; text-transform: none !important; font-size: 32px !important; line-height: 1.1 !important; letter-spacing: -0.025em !important; margin: 0 0 8px !important; }
+  .guide p.lede { font-size: 15px !important; line-height: 1.5; margin: 0 0 18px !important; }
+  .brief { margin: 0 0 22px; border-top: 1px solid var(--line); }
+  .brief > div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .brief dt { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
+  .brief dd { margin: 0; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+  .brief dd b { color: var(--ink); }
+  .g-label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .walk { list-style: none; padding: 0; margin: 0 0 18px; display: grid; gap: 6px; }
+  .walk button { width: 100%; text-align: left; display: grid; grid-template-columns: 26px 1fr 16px; gap: 10px; align-items: start; padding: 11px 12px; border-radius: 12px; border: 1px solid var(--line); background: rgba(255,255,255,0.55); }
+  .walk .sn { font-family: var(--display); font-weight: 800; font-size: 16px; color: var(--muted); line-height: 1.2; }
+  .walk .who { display: block; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 1px; }
+  .walk b { display: block; font-size: 14px; color: var(--ink); }
+  .walk .d { display: block; font-size: 12.5px; line-height: 1.45; color: var(--ink-2); margin-top: 2px; }
+  .walk .go { color: var(--muted); font-weight: 700; align-self: center; transition: transform 160ms var(--ease-out); }
+  .walk li[aria-current="step"] button { background: #fff; border-color: var(--ink); box-shadow: 0 1px 0 var(--ink); }
+  .walk li[aria-current="step"] .sn { color: var(--orange); }
+  @media (hover: hover) and (pointer: fine) { .walk button:hover { background: #fff; } .walk button:hover .go { transform: translateX(3px); color: var(--ink); } }
+  .controls { display: flex; flex-wrap: wrap; gap: 14px 18px; align-items: flex-end; padding: 14px; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,0.4); margin-bottom: 16px; }
+  .controls .g-label { margin-bottom: 6px; }
+  .controls .device-switch { margin: 0 !important; }
+  .controls .link-btn { margin-left: auto; padding-bottom: 8px; font-size: 13px; }
   .guide footer a { color: var(--pitch); font-weight: 600; }
 
   /* ---------- Phone ---------- */
@@ -449,10 +476,9 @@
   .page[data-device="desktop"] .statusbar { display: none; }
   .page[data-device="desktop"] .browserbar { display: flex; }
   .page:not([data-device="phone"]) { grid-template-columns: 300px auto; gap: 36px; align-items: start; }
-  .page:not([data-device="phone"]) .phone-wrap { position: sticky; top: 16px; }
-  .page:not([data-device="phone"]) .guide h1 { font-size: 46px; }
-  .page:not([data-device="phone"]) .guide p.lede { font-size: 14px; }
-  .page:not([data-device="phone"]) .steps li { font-size: 13px; padding: 10px 12px; }
+  .phone-wrap { position: sticky; top: 16px; }
+  .page:not([data-device="phone"]) .guide h1 { font-size: 26px !important; }
+  .page:not([data-device="phone"]) .controls .role-switch button { min-width: 0; padding: 8px 12px; font-size: 13px; }
   .phone-wrap.scaled { width: calc(var(--w) * var(--s) * 1px); height: calc(var(--h) * var(--s) * 1px); }
   .phone-wrap.scaled .phone { transform: scale(var(--s)); transform-origin: 0 0; }
 
@@ -568,7 +594,7 @@
     .tile .tb .t { font-size: 14px; font-weight: 700; }
     .tile .tb .s { font-size: 12px; color: var(--muted); }
     .tile .tb .s.need { color: #FF8A5B; font-weight: 700; }
-    .tile .tb .s.ok { color: var(--lime); }
+    .tile .tb .s.good { color: var(--lime); }
     .tile.cur { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
     .home-grid .wide { grid-column: 1 / -1; }
     .check-media .panel { margin-top: 14px; }
@@ -637,31 +663,51 @@
 
 <div class="page" data-device="phone">
   <section class="guide" aria-label="About this prototype">
-    <span class="eyebrow"><i></i>SidelineReel · Roadmap item #1</span>
-    <h1>Right kid,<br><em>right reel.</em></h1>
-    <p class="lede">When two kids on a roster wear look-alike numbers (4 and 14, 1 and 11, 12 and 21), SidelineReel stops guessing. The team admin (usually the team manager, sometimes the coach) confirms the clip in one tap before reels go out. If a wrong clip still slips through, a parent picks the right kid from the roster photos and the fix goes to the team admin.</p>
-    <ol class="steps">
-      <li><span class="n">1</span><span><b>As the team admin</b>, check the 3 clips the app wasn't sure about. Each one takes a single tap.</span></li>
-      <li><span class="n">2</span><span><b>Switch to parent</b> and open Maya's reel. Her goal only shows up after the team admin confirms it was her.</span></li>
-      <li><span class="n">3</span><span>Tap <b>Wrong player?</b> on the breakaway clip and pick who it really is from the roster photos. The team admin approves your fix in one tap, and every answer trains the tagging model.</span></li>
-    </ol>
-    <div class="device-switch" role="group" aria-label="Device">
-      <button type="button" class="press" data-device="phone" aria-pressed="true">Phone</button>
-      <button type="button" class="press" data-device="tablet" aria-pressed="false">Tablet</button>
-      <button type="button" class="press" data-device="desktop" aria-pressed="false">Desktop</button>
+    <div class="g-top">
+      <span class="g-brand"><span class="g-mark" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>SidelineReel</span>
+      <span class="g-tag">Prototype · Roadmap #1</span>
     </div>
-    <div class="guide-actions">
-      <div class="role-switch" data-role="coach" role="group" aria-label="View as">
-        <span class="thumb"></span>
-        <button type="button" data-role-btn="coach" aria-pressed="true">Team admin <span class="badge-dot" data-coach-badge hidden></span></button>
-        <button type="button" data-role-btn="parent" aria-pressed="false">Parent</button>
+    <h1>Jersey number confirmation</h1>
+    <p class="lede">A human check for look-alike jersey numbers, so every highlight reaches the right player's reel.</p>
+
+    <dl class="brief">
+      <div><dt>Problem</dt><dd>The tagging model confuses look-alike numbers (4 / 14, 1 / 11, 12 / 21) and puts a clip in the wrong player's reel. Three clubs reported it this week.</dd></div>
+      <div><dt>Rule</dt><dd>A clip is held for review when confidence is under <b>0.85</b> or its number has a look-alike on the roster. Clips nobody checks are left out, never guessed.</dd></div>
+      <div><dt>Reviewer</dt><dd>The team admin, usually the team manager. The club admin is reminded after 12 hours.</dd></div>
+      <div><dt>Metric</dt><dd>Wrong-player reports per 1,000 clips, <b>down 80%</b> within 4 weeks at pilot clubs.</dd></div>
+    </dl>
+
+    <div class="g-label">Demo walkthrough</div>
+    <ol class="walk">
+      <li data-step-row="1"><button type="button" class="press" data-step="1">
+        <span class="sn">01</span><span><span class="who">Team admin</span><b>Review the flagged clips</b><span class="d">Three clips with look-alike numbers. One tap confirms each player.</span></span><span class="go" aria-hidden="true">→</span></button></li>
+      <li data-step-row="2"><button type="button" class="press" data-step="2">
+        <span class="sn">02</span><span><span class="who">Parent</span><b>Open Maya's reel</b><span class="d">Her goal appears only after the team admin confirms it was her.</span></span><span class="go" aria-hidden="true">→</span></button></li>
+      <li data-step-row="3"><button type="button" class="press" data-step="3">
+        <span class="sn">03</span><span><span class="who">Parent</span><b>Report a wrong clip</b><span class="d">Tap Wrong player? on the breakaway and pick the right player from roster photos. The admin approves, and the answer trains the model.</span></span><span class="go" aria-hidden="true">→</span></button></li>
+    </ol>
+
+    <div class="controls">
+      <div class="ctl"><span class="g-label">View as</span>
+        <div class="role-switch" data-role="coach" role="group" aria-label="View as">
+          <span class="thumb"></span>
+          <button type="button" data-role-btn="coach" aria-pressed="true">Team admin <span class="badge-dot" data-coach-badge hidden></span></button>
+          <button type="button" data-role-btn="parent" aria-pressed="false">Parent</button>
+        </div>
+      </div>
+      <div class="ctl"><span class="g-label">Device</span>
+        <div class="device-switch" role="group" aria-label="Device">
+          <button type="button" class="press" data-device="phone" aria-pressed="true">Phone</button>
+          <button type="button" class="press" data-device="tablet" aria-pressed="false">Tablet</button>
+          <button type="button" class="press" data-device="desktop" aria-pressed="false">Desktop</button>
+        </div>
       </div>
       <button type="button" class="link-btn" data-reset>Reset demo</button>
     </div>
     <footer>
       Prototype for the <a href="https://ajaia.ai" target="_blank" rel="noopener">Ajaia</a> Product Manager assessment by Anudeep Maity.
       Spec and roadmap: <a href="https://github.com/overlord-m/sidelinereel/blob/main/SUBMISSION.md" target="_blank" rel="noopener">SUBMISSION.md</a>.
-      Demo data only: names, clips and numbers are made up.
+      Demo data only: names, clips and numbers are illustrative.
     </footer>
   </section>
 
@@ -893,6 +939,8 @@
       html = parentReel();
     }
     view.innerHTML = html;
+    const step = S.role === "coach" ? 1 : 2;
+    document.querySelectorAll("[data-step-row]").forEach(li => li.dataset.stepRow == step ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current"));
     const nav = S.role === "parent" ? "reel" : S.coachView === "check" ? "check" : "home";
     document.querySelectorAll("[data-nav]").forEach(b => b.dataset.nav === nav ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current"));
     countUp();
@@ -951,7 +999,7 @@
     const alert = left.length ? `
       <div class="alert">
         <h3>${left.every(q => q.reported) ? `A parent suggested a fix` : `${left.length} clip${left.length > 1 ? "s" : ""} need${left.length > 1 ? "" : "s"} your check`}</h3>
-        <p>${left.some(q => q.reported) ? "Maya's parent picked a different player for a clip in her reel. It's out of her reel until you confirm who it is." : "We weren't sure which kid these are. Reels go out <b>Sunday 7:30 pm</b>. Anything you don't check is left out, never guessed."}</p>
+        <p>${left.some(q => q.reported) ? "Maya's parent picked a different player for a clip in her reel. It's out of her reel until you confirm who it is." : "We weren't sure which player is in these clips. Reels go out <b>Sunday 7:30 pm</b>. Anything you don't check is left out, never guessed."}</p>
         <button class="btn btn-primary press" data-act="start">Check ${left.length} clip${left.length > 1 ? "s" : ""} <small>· about ${Math.max(1, Math.round(left.length * 15 / 60))} min</small></button>
       </div>` : `
       <div class="ok"><h3>Nothing to check</h3><p>Every clip from this game has a confirmed player. Reels go out Sunday 7:30 pm.</p></div>`;
@@ -995,7 +1043,7 @@
       const a = c.q ? S.answers[c.id] : c.n;
       const status = a === undefined ? `<span class="s need">Needs your check · #${c.cands[0]} or #${c.cands[1]}?</span>`
         : a === "none" ? `<span class="s">Not our player · left out</span>`
-        : `<span class="s ${c.q ? "ok" : ""}">${esc(byNum(a).name)} · ${c.q ? "confirmed by you" : Math.round(c.conf * 100) + "% sure"}</span>`;
+        : `<span class="s ${c.q ? "good" : ""}">${esc(byNum(a).name)} · ${c.q ? "confirmed by you" : Math.round(c.conf * 100) + "% sure"}</span>`;
       return `<div class="tile"><div class="tth">${scene(c.jersey, { img: c.img, defender: false })}<span class="min">${c.minute}</span></div>
         <div class="tb">${a === undefined || a === "none" ? "" : photo(byNum(a), "ph sm")}<div><div class="t">${c.event}</div>${status}</div></div></div>`;
     }).join("");
@@ -1042,7 +1090,7 @@
           <div class="panel-h"><b>Your queue</b><span>${doneCount} of ${total} done · about 15 s each</span></div>
           <div class="tiles">${S.queue.map(x => {
             const a = S.answers[x.id];
-            const st = x === q ? '<span class="s ok">Checking now</span>' : a === undefined ? '<span class="s need">Waiting</span>' : `<span class="s">${a === "none" ? "Not our player" : esc(byNum(a).name)}</span>`;
+            const st = x === q ? '<span class="s good">Checking now</span>' : a === undefined ? '<span class="s need">Waiting</span>' : `<span class="s">${a === "none" ? "Not our player" : esc(byNum(a).name)}</span>`;
             return `<div class="tile${x === q ? " cur" : ""}"><div class="tth">${scene(x.jersey, { img: x.img, defender: false })}<span class="min">${x.minute}</span></div><div class="tb"><div><div class="t">${x.event}</div>${st}</div></div></div>`;
           }).join("")}</div>
         </div>
@@ -1059,7 +1107,7 @@
             ${[[4, 14, "one digit added"], [1, 11, "one digit added"], [12, 21, "digits swapped"]].map(([a, b, why]) =>
               `<div class="pr${q.cands.includes(a) && q.cands.includes(b) ? " on" : ""}">${photo(byNum(a), "ph sm")}<span class="vs">vs</span>${photo(byNum(b), "ph sm")}<span class="why2">#${a} / #${b}<br>${why}</span></div>`).join("")}
           </div>
-          <p class="deadline">Not sure? Leave it. Clips nobody checks by <b>Sun 5:30 pm</b><br>stay out of every reel, so no kid gets the wrong clip.</p>
+          <p class="deadline">Not sure? Leave it. Clips nobody checks by <b>Sun 5:30 pm</b><br>stay out of every reel, so no player gets the wrong clip.</p>
         </div>
       </div>`;
   }
@@ -1076,7 +1124,7 @@
       <div class="done-hero">
         <div class="tick">${ICON.check}</div>
         <h2>All clear</h2>
-        <p>Every clip now goes to the right kid's reel.<br>Reels and the team recap go out <b>Sunday 7:30 pm</b>.</p>
+        <p>Every clip now goes to the right player's reel.<br>Reels and the team recap go out <b>Sunday 7:30 pm</b>.</p>
       </div>
       <div class="pad stagger">
         <div class="section-label">What you confirmed</div>
@@ -1222,7 +1270,7 @@
       </button>`).join("");
     openSheet(`
       <h3 id="sheet-title">Who's in this clip?</h3>
-      <p>Pick the player you see. ${COACH}, the team admin, confirms it, then the clip moves to the right kid's reel.</p>
+      <p>Pick the player you see. ${COACH}, the team admin, confirms it, then the clip moves to the right player's reel.</p>
       <div class="sheet-clip">
         <div class="preview">${scene(c.jersey, { look: "clear", img: c.img })}</div>
         <div class="crop">${scene(c.jersey, { look: "clear", vb: "128 62 64 52", defender: false, img: c.img, zoom: true })}<span class="lbl">Jersey</span></div>
@@ -1312,6 +1360,19 @@
       S.role = roleBtn.dataset.roleBtn;
       if (S.role === "coach" && S.coachView === "done" && pending().length) S.coachView = "home";
       render(); return;
+    }
+    const stepBtn = e.target.closest("[data-step]");
+    if (stepBtn) {
+      if (playing) { clearTimeout(playing.t); playing = null; }
+      closeSheet(); hideToast();
+      const n = +stepBtn.dataset.step;
+      if (n === 1) { S.role = "coach"; S.coachView = pending().length ? "check" : "done"; render(); return; }
+      S.role = "parent"; render();
+      if (n === 3) {
+        view.querySelector('[data-act="wrong"][data-id="p-wrong"]')?.click();
+        document.querySelectorAll("[data-step-row]").forEach(li => li.dataset.stepRow == 3 ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current"));
+      }
+      return;
     }
     const dev = e.target.closest("button[data-device]");
     if (dev) { setDevice(dev.dataset.device); return; }
