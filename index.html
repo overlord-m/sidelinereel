@@ -461,7 +461,7 @@
   .shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .clip-stage .shot img, .player .shot img, .sheet .preview .shot img { animation: kenburns 9s ease-in-out infinite alternate; }
   @keyframes kenburns { from { transform: scale(1.04); } to { transform: scale(1.13) translate(-1.5%, -1%); } }
-  .shot.zoom img { transform: scale(2.6); transform-origin: 50% 52%; animation: none; }
+  .shot.zoom img { position: absolute; left: 50%; top: 50%; width: auto; height: 100%; max-width: none; transform-origin: 0 0; transform: scale(2.6) translate(calc(var(--fx) * -100%), calc(var(--fy) * -100%)); animation: none; }
   .ph img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 14px; }
   .ph.sm img { border-radius: 10px; }
   .ph.lg img { border-radius: 16px; }
@@ -717,7 +717,13 @@
   // ---------- Footage mock-up (SVG) ----------
   // Generated art (assets/players/<n>, assets/clips/<name>) replaces the drawings when the file exists
   const IMG = {};
-  const shot = (key, zoom) => `<div class="shot${zoom ? " zoom" : ""}"><img src="${IMG[key]}" alt="" draggable="false"></div>`;
+  // Where the jersey number sits in each generated clip (fraction of width, height); the close-up centres on it
+  const FOCUS = { "clips/goal-14": [0.38, 0.39], "clips/save-11": [0.45, 0.50], "clips/assist-12": [0.41, 0.35],
+    "clips/breakaway-4": [0.40, 0.33], "clips/tackle-14": [0.31, 0.63], "clips/shot-14": [0.49, 0.54] };
+  const shot = (key, zoom) => {
+    const [fx, fy] = FOCUS[key] || [0.5, 0.5];
+    return `<div class="shot${zoom ? " zoom" : ""}" style="--fx:${fx};--fy:${fy}"><img src="${IMG[key]}" alt="" draggable="false"></div>`;
+  };
   function scene(num, opts = {}) {
     const { look = "clear", color = "#E14B3B", vb = "0 0 320 180", event, defender = true, img, zoom = false } = opts;
     if (img && IMG[img]) return shot(img, zoom);
