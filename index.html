@@ -331,12 +331,100 @@
   .toast span { flex: 1; }
   .toast button { color: var(--lime); font-weight: 700; padding: 6px 8px; border-radius: 8px; }
 
+
+  /* ---------- Match-day dark theme (after Dribbble football app references) ---------- */
+  .screen { --card: #151A17; --line: #232A26; --ink-2: #B4BEB8; --muted: #7F8A84; --lime: #D7FF3A; background: #0B0E0C; color: #F3F6F1; }
+  .screen .statusbar, .screen .statusbar.dark { color: #fff; background: #0B0E0C; }
+  .screen .app-head .team { color: #8E9A93; }
+  .screen .app-head h2 { font-size: 44px; }
+  .screen .section-label { color: #7F8A84; }
+  .screen .card { box-shadow: none; border: 1px solid var(--line); }
+  .screen .row { border-top-color: var(--line); }
+  .screen .row .v { color: #fff; }
+  .screen .game-card { background: var(--lime); color: #0B0E0C; border-radius: 28px; }
+  .screen .game-card::after { border-color: rgba(11,14,12,0.14); }
+  .screen .scoreline { font-size: 34px; }
+  .screen .scoreline .score { background: #0B0E0C; color: var(--lime); padding: 2px 10px; border-radius: 10px; font-variant-numeric: tabular-nums; }
+  .screen .stat { background: rgba(11,14,12,0.09); }
+  .screen .stat b { font-size: 32px; }
+  .screen .alert { background: #1A1411; border: 1px solid #3A2418; border-radius: 24px; }
+  .screen .alert h3 { color: #fff; font-family: var(--display); text-transform: uppercase; font-size: 26px; line-height: 1.05; }
+  .screen .alert h3::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--orange); margin-right: 10px; vertical-align: 0.2em; box-shadow: 0 0 0 4px rgba(242,101,45,0.22); }
+  .screen .alert p { color: #CDBDB3; }
+  .screen .ok { background: #132017; border-color: #1F3A27; }
+  .screen .ok h3 { color: #fff; }
+  .screen .btn-primary { background: var(--lime); color: #0B0E0C; }
+  .screen .btn-ghost { background: #1C221F; color: #F3F6F1; }
+  @media (hover: hover) and (pointer: fine) {
+    .screen .btn-primary:hover { background: #E3FF70; }
+    .screen .btn-ghost:hover { background: #252C28; }
+    .screen .cand:hover { border-color: #4A544E; }
+  }
+  .screen .icon-btn, .screen .reel-actions .icon-btn { background: #1C221F; color: #fff; }
+  .screen .progress span { background: #2A312D; }
+  .screen .progress span.done { background: var(--lime); }
+  .screen .progress span.now { background: #fff; }
+  .screen .why { background: var(--card); border: 1px solid var(--line); box-shadow: none; }
+  .screen .why p b, .screen .deadline b { color: #fff; }
+  .screen .ask h3 { font-family: var(--display); text-transform: uppercase; font-size: 28px; letter-spacing: 0.005em; }
+  .screen .cand { background: var(--card); border-color: var(--line); overflow: hidden; }
+  .screen .cand .wm {
+    position: absolute; right: -4px; bottom: -22px; font-family: var(--display); font-weight: 800; font-size: 104px; line-height: 1;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(255,255,255,0.13); pointer-events: none;
+  }
+  .screen .cand .nm { color: #fff; font-size: 16px; }
+  .screen .cand.picked { border-color: var(--lime); background: #1B2112; }
+  .screen .ph .pn { border-color: #0B0E0C; background: var(--lime); color: #0B0E0C; }
+  .screen .tick { background: var(--lime); }
+  .screen .tick svg { stroke: #0B0E0C; }
+  .screen .done-hero h2 { font-size: 52px; }
+  .screen .learn { background: var(--card); border: 1px solid var(--line); }
+  .screen .reel-top { background: transparent; }
+  .screen .player .play { background: var(--lime); }
+  .screen .clip { background: var(--card); border: 1px solid var(--line); box-shadow: none; }
+  .screen .clip .t { color: #fff; }
+  .screen .tag { background: rgba(215,255,58,0.12); color: var(--lime); }
+  .screen .notme { color: #FF8A5B; }
+  @media (hover: hover) and (pointer: fine) { .screen .notme:hover { background: rgba(255,138,91,0.12); } }
+  .screen .pending { border-color: #2C342F; color: var(--ink-2); }
+  .screen .pending b { color: #fff; }
+  .screen .pending .clock { background: #1C221F; }
+  .screen .pending .clock svg { stroke: var(--lime); }
+  .screen .scrim { background: rgba(0,0,0,0.6); }
+  .screen .sheet { background: #121614; color: #F3F6F1; }
+  .screen .grab { background: #2E3531; }
+  .screen .kid { background: #1A1F1C; }
+  .screen .kid .kn { color: #fff; }
+  .screen .kid[aria-pressed="true"] { border-color: var(--lime); background: #1B2112; }
+  .screen .roster button { background: #1A1F1C; color: #fff; }
+  .screen .toast { background: #F3F6F1; color: #0B0E0C; }
+  .screen .toast button { color: #0B0E0C; text-decoration: underline; text-underline-offset: 3px; }
+  .screen .role-switch { background: #1C221F; }
+  .screen .role-switch button { color: #B4BEB8; }
+  .screen .role-switch button[aria-pressed="true"] { color: #0B0E0C; }
+  .screen .role-switch .thumb { background: var(--lime); box-shadow: none; }
+  .screen .mobile-bar { background: #0B0E0C; border-bottom-color: #1C221F; }
+  .screen .mobile-bar .brand { color: #fff; }
+  .screen .answer .mini.x { background: #2A312D; }
+
+  /* Giant outlined jersey number behind the phone, as in the editorial player shots */
+  .phone-wrap { position: relative; }
+  .phone-wrap::before {
+    content: "14"; position: absolute; z-index: 0; left: 50%; top: 50%; transform: translate(-50%, -52%);
+    font-family: var(--display); font-weight: 800; font-size: 560px; line-height: 1; letter-spacing: -0.04em;
+    color: transparent; -webkit-text-stroke: 2px rgba(15,26,20,0.10); pointer-events: none;
+  }
+  .phone-wrap .phone { position: relative; z-index: 1; }
+  .guide h1 { font-size: 56px; }
+  .guide h1 em { font-style: normal; color: var(--bg); -webkit-text-stroke: 1.5px var(--ink); }
+
   .mobile-bar { display: none; }
 
   /* ---------- Small screens: the phone becomes the page ---------- */
   @media (max-width: 860px) {
     .page { display: block; padding: 0; }
     .guide { display: none; }
+    .phone-wrap::before { display: none; }
     .phone { width: 100%; height: 100dvh; border-radius: 0; padding: 0; box-shadow: none; }
     .screen { border-radius: 0; }
     .statusbar { display: none; }
@@ -374,7 +462,7 @@
 <div class="page">
   <section class="guide" aria-label="About this prototype">
     <span class="eyebrow"><i></i>SidelineReel · Roadmap item #1</span>
-    <h1>Right kid,<br>right reel.</h1>
+    <h1>Right kid,<br><em>right reel.</em></h1>
     <p class="lede">When two kids on a roster wear look-alike numbers (4 and 14, 1 and 11, 12 and 21), SidelineReel stops guessing. The team admin (usually the team manager, sometimes the coach) confirms the clip in one tap before reels go out. If a wrong clip still slips through, a parent picks the right kid from the roster photos and the fix goes to the team admin.</p>
     <ol class="steps">
       <li><span class="n">1</span><span><b>As the team admin</b>, check the 3 clips the app wasn't sure about. Each one takes a single tap.</span></li>
@@ -396,6 +484,7 @@
     </footer>
   </section>
 
+  <div class="phone-wrap">
   <div class="phone">
     <div class="screen" id="screen">
       <div class="mobile-bar">
@@ -415,6 +504,7 @@
       <div class="sheet" id="sheet" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="sheet-title"></div>
       <div class="toast" id="toast" role="status"><span id="toast-msg"></span><button type="button" id="toast-undo">Undo</button></div>
     </div>
+  </div>
   </div>
 </div>
 
@@ -572,7 +662,6 @@
     const p = pending().length;
     document.querySelectorAll("[data-coach-badge]").forEach(b => { b.hidden = p === 0; b.textContent = p; });
     $("#statusbar").classList.toggle("dark", S.role === "parent");
-    $("#screen").style.background = S.role === "parent" ? "#F6F7F3" : "#F6F7F3";
 
     let html = "";
     if (S.role === "coach") {
@@ -629,6 +718,7 @@
     const cands = q.cands.map(n => {
       const p = byNum(n);
       return `<button class="cand" data-act="assign" data-n="${n}" aria-label="It's ${esc(p.name)}, number ${n}">
+        <span class="wm" aria-hidden="true">${n}</span>
         ${q.suggested === n ? '<span class="pick">Parent\'s pick</span>' : ""}
         ${photo(p)}
         <span><span class="nm">${esc(p.name)}</span><br><span class="sub">${esc(p.pos)} · ${p.seen}</span></span>
