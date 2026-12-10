@@ -215,6 +215,34 @@
   }
   .cand .nm { font-weight: 700; font-size: 15px; line-height: 1.25; overflow-wrap: anywhere; }
   .cand .sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .cand { position: relative; }
+  .ph { position: relative; width: 52px; height: 52px; display: inline-block; flex: none; }
+  .ph svg { width: 100%; height: 100%; display: block; border-radius: 14px; }
+  .ph .pn {
+    position: absolute; right: -6px; bottom: -6px; min-width: 24px; height: 24px; padding: 0 4px; border-radius: 8px;
+    background: var(--ink); color: #fff; font-family: var(--display); font-weight: 800; font-size: 14px;
+    display: grid; place-items: center; border: 2px solid #fff;
+  }
+  .ph.sm { width: 36px; height: 36px; }
+  .ph.sm svg { border-radius: 10px; }
+  .ph.sm .pn { min-width: 20px; height: 20px; font-size: 12px; right: -5px; bottom: -5px; border-radius: 6px; }
+  .ph.lg { width: 64px; height: 64px; }
+  .ph.lg svg { border-radius: 16px; }
+  .pick { position: absolute; top: 10px; right: 10px; font-size: 11px; font-weight: 700; background: var(--lime); color: var(--ink); padding: 3px 7px; border-radius: 999px; }
+  .learn { display: flex; gap: 12px; align-items: flex-start; background: var(--ink); color: #fff; border-radius: 18px; padding: 14px; font-size: 13px; line-height: 1.5; }
+  .learn b { color: var(--lime); }
+  .learn .spark { color: var(--lime); margin-top: 1px; }
+  .sheet-clip { display: grid; grid-template-columns: 1fr 92px; gap: 8px; margin-bottom: 14px; }
+  .sheet-clip .preview { margin: 0; height: 76px; aspect-ratio: auto; }
+  .kids { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .kid { display: grid; justify-items: center; gap: 4px; padding: 10px 4px 8px; border-radius: 16px; border: 2px solid transparent; background: #F4F6F1; transition: transform 140ms var(--ease-out), border-color 160ms ease, background-color 160ms ease; }
+  .kid[aria-pressed="true"] { border-color: var(--green); background: var(--green-soft); }
+  .kid .ph { margin-bottom: 4px; }
+  .kid .kn { font-weight: 700; font-size: 13px; }
+  .kid .ks { font-size: 11px; color: var(--muted); font-weight: 500; }
+  .kid .ks.sim { color: var(--orange); font-weight: 700; }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+  .roster button small { color: var(--muted); font-weight: 500; font-size: 12px; }
   .cand.picked { border-color: var(--green); background: var(--green-soft); }
   .alt { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
   .alt .btn { min-height: 46px; font-size: 14px; font-weight: 600; }
@@ -232,6 +260,7 @@
   .done-hero h2 { font-family: var(--display); text-transform: uppercase; font-size: 34px; line-height: 1; margin: 0 0 8px; }
   .done-hero p { margin: 0; color: var(--ink-2); font-size: 15px; line-height: 1.5; }
   .answer { display: flex; align-items: center; gap: 10px; }
+  .answer .ph { margin-right: 4px; }
   .answer .mini { width: 30px; height: 30px; border-radius: 8px; background: var(--pitch); color: #fff; font-family: var(--display); font-weight: 800; display: grid; place-items: center; font-size: 16px; flex: none; }
   .answer .mini.x { background: #9AA59E; }
 
@@ -342,11 +371,11 @@
   <section class="guide" aria-label="About this prototype">
     <span class="eyebrow"><i></i>SidelineReel · Roadmap item #1</span>
     <h1>Right kid,<br>right reel.</h1>
-    <p class="lede">When two kids on a roster wear look-alike numbers (4 and 14, 1 and 11, 12 and 21), SidelineReel stops guessing. The coach confirms the clip in one tap before reels go out, and parents can pull a wrong clip from their kid's reel instantly.</p>
+    <p class="lede">When two kids on a roster wear look-alike numbers (4 and 14, 1 and 11, 12 and 21), SidelineReel stops guessing. The coach confirms the clip in one tap before reels go out. If a wrong clip still slips through, a parent picks the right kid from the roster photos and the fix goes to the coach.</p>
     <ol class="steps">
       <li><span class="n">1</span><span><b>As the coach</b>, check the 3 clips the app wasn't sure about. Each one takes a single tap.</span></li>
       <li><span class="n">2</span><span><b>Switch to parent</b> and open Maya's reel. Her goal only shows up after the coach confirms it was her.</span></li>
-      <li><span class="n">3</span><span>Tap <b>"Not Maya?"</b> on the breakaway clip. It leaves her reel right away and lands back in the coach's queue.</span></li>
+      <li><span class="n">3</span><span>Tap <b>Wrong player?</b> on the breakaway clip and pick who it really is from the roster photos. The coach approves your fix in one tap, and every answer trains the tagging model.</span></li>
     </ol>
     <div class="guide-actions">
       <div class="role-switch" data-role="coach" role="group" aria-label="View as">
@@ -390,11 +419,15 @@
   // ---------- Demo data ----------
   const COACH = "Coach Daniels";
   const ROSTER = [
-    { n: 1, name: "Ava Brooks", pos: "Goalkeeper", seen: "6 clips" }, { n: 4, name: "Sofia Alvarez", pos: "Defender", seen: "3 clips" },
-    { n: 7, name: "Emma Rossi", pos: "Midfield", seen: "5 clips" }, { n: 9, name: "Isla Novak", pos: "Forward", seen: "7 clips" },
-    { n: 11, name: "Lily Okafor", pos: "Goalkeeper", seen: "2 clips" }, { n: 12, name: "Zoe Martin", pos: "Midfield", seen: "4 clips" },
-    { n: 14, name: "Maya Chen", pos: "Forward", seen: "5 clips" }, { n: 21, name: "Nora Patel", pos: "Midfield", seen: "3 clips" },
-    { n: 23, name: "Grace Kim", pos: "Defender", seen: "2 clips" },
+    { n: 1,  name: "Ava Brooks",    pos: "Goalkeeper", seen: "6 clips", skin: "#F1C7A5", hair: "#C98B3E", style: "pony",  bg: "#DDE9F7" },
+    { n: 4,  name: "Sofia Alvarez", pos: "Defender",   seen: "3 clips", skin: "#D9A47C", hair: "#2B1A12", style: "buns",  bg: "#F6E3D3" },
+    { n: 7,  name: "Emma Rossi",    pos: "Midfield",   seen: "5 clips", skin: "#F3CFB3", hair: "#6B3A1E", style: "bob",   bg: "#E7F1E2" },
+    { n: 9,  name: "Isla Novak",    pos: "Forward",    seen: "7 clips", skin: "#F6D5BE", hair: "#E2B655", style: "short", bg: "#F3EAF8" },
+    { n: 11, name: "Lily Okafor",   pos: "Goalkeeper", seen: "2 clips", skin: "#8D5A3B", hair: "#1A0F0A", style: "curly", bg: "#FCEFD9" },
+    { n: 12, name: "Zoe Martin",    pos: "Midfield",   seen: "4 clips", skin: "#EBC09C", hair: "#8A4B22", style: "pony",  bg: "#E3EEF5" },
+    { n: 14, name: "Maya Chen",     pos: "Forward",    seen: "5 clips", skin: "#EFC9A4", hair: "#16110E", style: "bob",   bg: "#F8E5E1" },
+    { n: 21, name: "Nora Patel",    pos: "Midfield",   seen: "3 clips", skin: "#B57A52", hair: "#1E120B", style: "pony",  bg: "#E6F3EC" },
+    { n: 23, name: "Grace Kim",     pos: "Defender",   seen: "2 clips", skin: "#F0CDAE", hair: "#231914", style: "short", bg: "#EEEAF7" },
   ];
   const byNum = n => ROSTER.find(p => p.n === n);
 
@@ -406,14 +439,11 @@
     { id: "q3", event: "Assist", minute: "39:55", read: 21, conf: 0.58, cands: [21, 12], truth: 12,
       reason: "#12 and #21 use the same digits, swapped.", jersey: "12", look: "motion", color: "#E14B3B" },
   ];
-  const REPORTED = { id: "r1", event: "Breakaway run", minute: "52:30", read: 14, conf: 0.93, cands: [4, 14], truth: 4,
-      reason: "Maya's parent said this isn't Maya.", jersey: "4", look: "clear", color: "#E14B3B", reported: true };
-
   const PARENT_CLIPS = [
     { id: "p-goal", event: "Goal", minute: "18:42", jersey: "14", fromQueue: "q1" },
     { id: "p1", event: "Shot on target", minute: "31:05", jersey: "14" },
     { id: "p2", event: "Tackle won", minute: "44:10", jersey: "14" },
-    { id: "p-wrong", event: "Breakaway run", minute: "52:30", jersey: "4", wrong: true },
+    { id: "p-wrong", event: "Breakaway run", minute: "52:30", jersey: "4", conf: 0.93 },
   ];
 
   const fresh = () => ({
@@ -485,6 +515,35 @@
   }
   const crop = (q) => scene(q.jersey, { look: q.look, color: q.color, vb: "128 62 64 52", defender: false });
 
+  // ---------- Roster photos (illustrated stand-ins for club roster photos) ----------
+  const HAIR = {
+    pony:  h => `<path d="M18 30 Q20 10 32 10 Q44 10 46 30 Q42 19 32 18 Q22 19 18 30Z" fill="${h}"/><path d="M45 22 Q57 30 50 46" stroke="${h}" stroke-width="7" stroke-linecap="round" fill="none"/>`,
+    bob:   h => `<path d="M16 38 Q13 9 32 9 Q51 9 48 38 L44 38 Q45 21 32 20 Q19 21 20 38Z" fill="${h}"/>`,
+    curly: h => `<g fill="${h}"><circle cx="20" cy="22" r="7"/><circle cx="28" cy="14" r="7"/><circle cx="37" cy="13" r="7"/><circle cx="45" cy="20" r="7"/><circle cx="17" cy="31" r="5"/><circle cx="47" cy="31" r="5"/></g>`,
+    short: h => `<path d="M18 29 Q19 10 32 10 Q46 10 46 29 Q42 18 32 18 Q23 18 18 29Z" fill="${h}"/>`,
+    buns:  h => `<g fill="${h}"><circle cx="17" cy="14" r="6.5"/><circle cx="47" cy="14" r="6.5"/><path d="M18 30 Q20 11 32 11 Q44 11 46 30 Q42 19 32 19 Q22 19 18 30Z"/></g>`,
+  };
+  function avatar(p) {
+    return `<svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" fill="${p.bg}"/>
+      <path d="M8 64 Q11 46 32 46 Q53 46 56 64Z" fill="#E14B3B"/>
+      <rect x="27" y="38" width="10" height="10" fill="${p.skin}"/>
+      <ellipse cx="32" cy="30" rx="13" ry="14" fill="${p.skin}"/>
+      ${HAIR[p.style](p.hair)}
+      <circle cx="27" cy="31" r="1.7" fill="#1b1b1b"/><circle cx="37" cy="31" r="1.7" fill="#1b1b1b"/>
+      <path d="M28 37 Q32 40 36 37" stroke="#7a3b2a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    </svg>`;
+  }
+  const photo = (p, cls = "ph") => `<span class="${cls}">${avatar(p)}<span class="pn">${p.n}</span></span>`;
+  // Look-alike: one number is the other with a digit added (1/11, 4/14) or the same two digits swapped (12/21)
+  function lookAlike(a, b) {
+    const x = String(a), y = String(b);
+    if (x === y) return false;
+    if (x.length !== y.length) { const [s1, l1] = x.length < y.length ? [x, y] : [y, x]; return l1.length - s1.length === 1 && (l1.startsWith(s1) || l1.endsWith(s1)); }
+    return x.length === 2 && x === y.split("").reverse().join("");
+  }
+  const MAYA = 14;
+
   // ---------- Helpers ----------
   const $ = s => document.querySelector(s);
   const view = $("#view");
@@ -498,6 +557,7 @@
     share: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13M7 8l5-5 5 5M5 14v5a2 2 0 002 2h10a2 2 0 002-2v-5"/></svg>',
     dl: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>',
     clock: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#33413A" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    spark: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
     shield: '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   };
 
@@ -527,8 +587,8 @@
     const confirmed = BASE_QUEUE.filter(q => typeof S.answers[q.id] === "number").length;
     const alert = left.length ? `
       <div class="alert">
-        <h3>${left.length === 1 && left[0].reported ? "A parent flagged 1 clip" : `${left.length} clip${left.length > 1 ? "s" : ""} need${left.length > 1 ? "" : "s"} your check`}</h3>
-        <p>${left.some(q => q.reported) ? "Maya's parent says a clip in her reel isn't her. It's out of her reel until you say who it is." : "We weren't sure which kid these are. Reels go out <b>Sunday 7:30 pm</b>. Anything you don't check is left out, never guessed."}</p>
+        <h3>${left.every(q => q.reported) ? `A parent suggested a fix` : `${left.length} clip${left.length > 1 ? "s" : ""} need${left.length > 1 ? "" : "s"} your check`}</h3>
+        <p>${left.some(q => q.reported) ? "Maya's parent picked a different player for a clip in her reel. It's out of her reel until you confirm who it is." : "We weren't sure which kid these are. Reels go out <b>Sunday 7:30 pm</b>. Anything you don't check is left out, never guessed."}</p>
         <button class="btn btn-primary press" data-act="start">Check ${left.length} clip${left.length > 1 ? "s" : ""} <small>· about ${Math.max(1, Math.round(left.length * 15 / 60))} min</small></button>
       </div>` : `
       <div class="ok"><h3>Nothing to check</h3><p>Every clip from this game has a confirmed player. Reels go out Sunday 7:30 pm.</p></div>`;
@@ -564,7 +624,8 @@
     const cands = q.cands.map(n => {
       const p = byNum(n);
       return `<button class="cand" data-act="assign" data-n="${n}" aria-label="It's ${esc(p.name)}, number ${n}">
-        <span class="num">${n}</span>
+        ${q.suggested === n ? '<span class="pick">Parent\'s pick</span>' : ""}
+        ${photo(p)}
         <span><span class="nm">${esc(p.name)}</span><br><span class="sub">${esc(p.pos)} · ${p.seen}</span></span>
       </button>`;
     }).join("");
@@ -577,14 +638,14 @@
       <div id="check-body" class="swap-in">
         <div class="clip-stage">
           ${scene(q.jersey, { look: q.look, color: q.color })}
-          <div class="chip-row"><span class="chip">${q.event} · ${q.minute}</span>${q.reported ? '<span class="chip lime">Flagged by parent</span>' : '<span class="chip">vs Lakeside FC</span>'}</div>
+          <div class="chip-row"><span class="chip">${q.event} · ${q.minute}</span>${q.reported ? '<span class="chip lime">Fix from a parent</span>' : '<span class="chip">vs Lakeside FC</span>'}</div>
           <div class="scrub"><i></i></div>
         </div>
         <div class="why">
           <div class="crop">${crop(q)}<span class="lbl">Jersey close-up</span></div>
           <div>
             ${q.reported ? "" : `<div class="conf">We read #${q.read} · ${Math.round(q.conf * 100)}% sure <span class="bar"><i style="width:${q.conf * 100}%"></i></span></div>`}
-            <p>${q.reported ? `<b>We tagged this as #${q.read}.</b> ` : ""}${esc(q.reason)}</p>
+            <p>${q.reported ? `<b>We tagged this as #${q.read} (${esc(byNum(q.read).name)}).</b> ` : ""}${esc(q.reason)}</p>
           </div>
         </div>
         <div class="ask">
@@ -604,7 +665,7 @@
     const rows = S.queue.filter(q => q.id in S.answers).map(q => {
       const a = S.answers[q.id];
       const who = a === "none" ? "Left out of all reels" : `${esc(byNum(a).name)}`;
-      return `<div class="row answer"><span class="mini ${a === "none" ? "x" : ""}">${a === "none" ? "–" : a}</span><span class="k">${q.event} · ${q.minute}${q.reported ? " (flagged)" : ""}</span><span class="v">${who}</span></div>`;
+      return `<div class="row answer">${a === "none" ? '<span class="mini x">–</span>' : photo(byNum(a), "ph sm")}<span class="k">${q.event} · ${q.minute}${q.reported ? " (parent fix)" : ""}</span><span class="v">${who}</span></div>`;
     }).join("");
     return `
       <div class="done-hero">
@@ -615,6 +676,7 @@
       <div class="pad">
         <div class="section-label">What you confirmed</div>
         <div class="card rows">${rows}</div>
+        <div class="learn"><span class="spark">${ICON.spark}</span><span><b>${Object.keys(S.answers).length} answer${Object.keys(S.answers).length === 1 ? "" : "s"} sent to the tagging model.</b> Each one is a labelled example, so SidelineReel gets better at telling look-alike numbers apart.</span></div>
         <button class="btn btn-lime press" data-act="to-parent">See Maya's reel as her parent</button>
         <button class="btn btn-ghost press" data-act="home">Back to this week</button>
       </div>`;
@@ -622,24 +684,32 @@
 
   // ---------- Parent: reel ----------
   function parentReel() {
-    const goalAnswer = S.answers.q1;
-    const clips = PARENT_CLIPS.filter(c => {
-      if (S.removed.has(c.id)) return false;
-      if (c.fromQueue) return goalAnswer === 14;        // only after the coach confirms it was Maya
+    const shown = c => {
+      if (S.removed.has(c.id)) return S.answers["r-" + c.id] === MAYA;   // coach confirmed it was Maya after all
+      if (c.fromQueue) return S.answers[c.fromQueue] === MAYA;          // only after the coach confirms it was Maya
       return true;
-    });
-    const waiting = !("q1" in S.answers);
+    };
+    const clips = PARENT_CLIPS.filter(shown);
+    const checked = c => c.fromQueue || S.answers["r-" + c.id] === MAYA;
     const list = clips.map(c => `
       <div class="clip" data-clip="${c.id}">
         <div class="th">${scene(c.jersey, { look: "clear", defender: false })}</div>
         <div>
           <div class="t">${c.event}</div>
-          <div class="m">${c.minute} · vs Lakeside FC ${c.fromQueue ? `<span class="tag">${ICON.shield} Checked by ${COACH}</span>` : ""}</div>
-          <button class="notme" data-act="notme" data-id="${c.id}">Not Maya?</button>
+          <div class="m">${c.minute} · vs Lakeside FC ${checked(c) ? `<span class="tag">${ICON.shield} Checked by ${COACH}</span>` : ""}</div>
+          <button class="notme" data-act="wrong" data-id="${c.id}">Wrong player?</button>
         </div>
       </div>`).join("");
-    const pend = waiting ? `
-      <div class="pending"><span class="clock">${ICON.clock}</span><span><b>1 more clip is waiting.</b> ${COACH} is confirming it's Maya before it joins her reel.</span></div>` : "";
+    const waits = [];
+    if (!("q1" in S.answers)) waits.push(`<b>1 more clip is on its way.</b> ${COACH} is confirming it's Maya before it joins her reel.`);
+    PARENT_CLIPS.filter(c => S.removed.has(c.id)).forEach(c => {
+      const q = S.queue.find(x => x.id === "r-" + c.id);
+      if (!q) return;
+      const a = S.answers[q.id];
+      if (a === undefined) waits.push(`<b>${c.event}, ${c.minute}:</b> you suggested ${q.suggested ? esc(byNum(q.suggested).name) + " #" + q.suggested : "it isn't Maya"}. ${COACH} is checking.`);
+      else if (a !== MAYA) waits.push(`<b>${c.event}, ${c.minute}:</b> ${COACH} confirmed ${a === "none" ? "it's not a Ridgeline player" : "it's " + esc(byNum(a).name) + ". The clip moved to her reel"}. Thanks for the fix.`);
+    });
+    const pend = waits.map(w => `<div class="pending"><span class="clock">${ICON.clock}</span><span>${w}</span></div>`).join("");
     const heroJersey = clips[0] ? clips[0].jersey : "14";
     return `
       <div class="reel-top">
@@ -710,51 +780,79 @@
     document.querySelectorAll("[data-coach-badge]").forEach(b => { b.hidden = p === 0; b.textContent = p; });
   }
 
-  function reportClip(id) {
+  let choice = null;
+  function suggestSheet(id) {
     const c = PARENT_CLIPS.find(x => x.id === id);
+    choice = null;
+    const read = Number(c.jersey);
+    const others = ROSTER.filter(p => p.n !== MAYA)
+      .map(p => ({ p, similar: lookAlike(p.n, MAYA) || p.n === read }))
+      .sort((a, b) => b.similar - a.similar);
+    const tiles = others.map(({ p, similar }) => `
+      <button class="kid press" data-act="choose" data-n="${p.n}" aria-pressed="false">
+        ${photo(p, "ph lg")}
+        <span class="kn">${esc(p.name.split(" ")[0])}</span>
+        <span class="ks${similar ? " sim" : ""}">${similar ? "Similar number" : "#" + p.n}</span>
+      </button>`).join("");
     openSheet(`
-      <h3 id="sheet-title">Is this not Maya?</h3>
-      <div class="preview">${scene(c.jersey, { look: "clear" })}</div>
-      <p>We'll take this ${c.event.toLowerCase()} out of Maya's reel now and ask ${COACH} who it is. Nobody else sees that you flagged it.</p>
+      <h3 id="sheet-title">Who's in this clip?</h3>
+      <p>Pick the player you see. ${COACH} confirms it, then the clip moves to the right kid's reel.</p>
+      <div class="sheet-clip">
+        <div class="preview">${scene(c.jersey, { look: "clear" })}</div>
+        <div class="crop">${scene(c.jersey, { look: "clear", vb: "128 62 64 52", defender: false })}<span class="lbl">Jersey</span></div>
+      </div>
+      <div class="kids">${tiles}</div>
       <div class="stack">
-        <button class="btn btn-danger press" data-act="confirm-remove" data-id="${id}">Remove from Maya's reel</button>
-        <button class="btn btn-ghost press" data-act="close">Keep it, it's Maya</button>
+        <button class="btn btn-primary press" data-act="send-fix" data-id="${id}" disabled>Pick a player</button>
+        <button class="btn btn-ghost press" data-act="send-unsure" data-id="${id}">It's not Maya, but I'm not sure who</button>
       </div>`);
   }
 
-  function removeClip(id) {
+  function chooseKid(n) {
+    choice = n;
+    sheet.querySelectorAll(".kid").forEach(k => k.setAttribute("aria-pressed", String(Number(k.dataset.n) === n)));
+    const btn = sheet.querySelector('[data-act="send-fix"]');
+    const p = byNum(n);
+    btn.disabled = false;
+    btn.textContent = `Send fix: it's ${p.name.split(" ")[0]} #${p.n}`;
+  }
+
+  function sendFix(id, n) {
     closeSheet();
+    const c = PARENT_CLIPS.find(x => x.id === id);
     const el = view.querySelector(`[data-clip="${id}"]`);
     const finish = () => {
       S.removed.add(id);
-      S.lastRemoved = id;
-      if (id === "p-wrong" && !S.reportedAdded) { S.queue.push({ ...REPORTED }); S.reportedAdded = true; if (S.coachView === "done") S.coachView = "home"; }
-      if (id === "p-goal") { /* parent veto of a coach-confirmed clip goes back to the coach too */ delete S.answers.q1; S.removed.delete(id); S.coachView = "home"; }
+      const fallback = ROSTER.find(p => lookAlike(p.n, MAYA))?.n ?? 4;
+      const item = {
+        id: "r-" + id, event: c.event, minute: c.minute, read: MAYA, conf: c.conf || 0.9,
+        cands: n ? [n, MAYA] : [fallback, MAYA], suggested: n || null,
+        reason: n ? `Maya's parent says this is ${byNum(n).name} (#${n}).` : "Maya's parent says this isn't Maya.",
+        jersey: c.jersey, look: "clear", color: "#E14B3B", reported: true,
+      };
+      S.queue = S.queue.filter(q => q.id !== item.id);
+      delete S.answers[item.id];
+      S.queue.push(item);
+      if (S.coachView === "done") S.coachView = "home";
       render(false);
-      showToast(`Removed from Maya's reel. ${COACH} will check who it is.`, () => undoRemove(id));
+      showToast(n ? `Sent to ${COACH}. Until it's confirmed, the clip is out of Maya's reel.` : `Sent to ${COACH} to check. The clip is out of Maya's reel for now.`, () => undoFix(id));
     };
-    if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.classList.add("leaving"); setTimeout(finish, 200);
-    } else finish();
+    if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) { el.classList.add("leaving"); setTimeout(finish, 200); }
+    else finish();
   }
 
-  function undoRemove(id) {
-    if (id === "p-wrong") {
-      S.removed.delete(id);
-      if (S.reportedAdded && !("r1" in S.answers)) { S.queue = S.queue.filter(q => q.id !== "r1"); S.reportedAdded = false; }
-      if (!pending().length && Object.keys(S.answers).length) S.coachView = "done";
-    } else if (id === "p-goal") {
-      S.answers.q1 = 14;
-    } else {
-      S.removed.delete(id);
-    }
+  function undoFix(id) {
+    S.removed.delete(id);
+    S.queue = S.queue.filter(q => q.id !== "r-" + id);
+    delete S.answers["r-" + id];
+    if (!pending().length && Object.keys(S.answers).length) S.coachView = "done";
     render(false);
   }
 
   function otherSheet() {
     const q = pending()[0];
     const list = ROSTER.filter(p => !q.cands.includes(p.n)).map(p =>
-      `<button class="press" data-act="pick" data-n="${p.n}"><span class="mini">${p.n}</span>${esc(p.name)}</button>`).join("");
+      `<button class="press" data-act="pick" data-n="${p.n}">${photo(p, "ph sm")}<span>${esc(p.name)}<br><small>${esc(p.pos)}</small></span></button>`).join("");
     openSheet(`
       <h3 id="sheet-title">Who is it?</h3>
       <p>Pick anyone on the Ridgeline U12 Girls roster.</p>
@@ -801,8 +899,10 @@
     else if (act === "other") otherSheet();
     else if (act === "pick") { closeSheet(); assign(Number(a.dataset.n)); }
     else if (act === "to-parent") { S.role = "parent"; render(); }
-    else if (act === "notme") reportClip(a.dataset.id);
-    else if (act === "confirm-remove") removeClip(a.dataset.id);
+    else if (act === "wrong") suggestSheet(a.dataset.id);
+    else if (act === "choose") chooseKid(Number(a.dataset.n));
+    else if (act === "send-fix") { if (choice) sendFix(a.dataset.id, choice); }
+    else if (act === "send-unsure") sendFix(a.dataset.id, null);
     else if (act === "close") closeSheet();
     else if (act === "play") play();
     else if (act === "share") {
