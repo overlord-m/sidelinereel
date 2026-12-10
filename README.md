@@ -2,7 +2,7 @@
 
 # SidelineReel: Jersey Check prototype
 
-A clickable prototype of the top roadmap item for SidelineReel, a youth sports app in the [Ajaia](https://ajaia.ai) product suite. When two kids on a roster wear look-alike numbers, the app stops guessing: the team's reviewer (usually the team manager, sometimes the coach) confirms the clip in one tap before reels go out. If a wrong clip still slips through, the parent picks the right kid from the roster photos and the reviewer confirms the fix.
+A clickable prototype of the top roadmap item for SidelineReel, a youth sports app in the [Ajaia](https://ajaia.ai) product suite. When two players on a roster wear look-alike numbers, the app stops guessing: the team's reviewer (usually the team manager, sometimes the coach) confirms the clip in one tap before reels go out. If a wrong clip still slips through, the parent picks the right player from the roster photos and the reviewer confirms the fix.
 
 **Live:** https://overlord-m.github.io/sidelinereel/
 **Roadmap, spec and AI note:** [SUBMISSION.md](SUBMISSION.md)
@@ -10,10 +10,10 @@ A clickable prototype of the top roadmap item for SidelineReel, a youth sports a
 ## Features
 
 - **Team admin check queue**: After a game is processed, the team admin (team manager or coach) sees how many clips need a check and the deadline. Anything not checked is left out of reels, never guessed.
-- **One-tap confirm**: Each unsure clip shows the footage, a jersey close-up, what the model read and how sure it was, why it was flagged (for example "#4 and #14 are both on your roster"), and the two most likely kids. One tap assigns it.
+- **One-tap confirm**: Each unsure clip shows the footage, a jersey close-up, what the model read and how sure it was, why it was flagged (for example "#4 and #14 are both on your roster"), and the two most likely players. One tap assigns it.
 - **Someone else / Not our player**: The reviewer can pick anyone on the roster, or remove the clip from every reel.
 - **Held-back clips**: A clip waiting for a check does not appear in the parent's reel. The parent sees "1 more clip is on its way" until the team admin confirms it.
-- **"Wrong player?" on every clip**: The parent sees the clip, a jersey close-up and the team's roster photos, with look-alike numbers first, and picks the kid they see. The clip leaves their child's reel at once, with Undo.
+- **"Wrong player?" on every clip**: The parent sees the clip, a jersey close-up and the team's roster photos, with look-alike numbers first, and picks the player they see. The clip leaves their child's reel at once, with Undo.
 - **Parent's pick for the team admin**: The fix lands in the team admin's queue with the parent's choice highlighted. One tap confirms it, the clip moves to the right reel, and the parent sees the outcome.
 - **Learning loop**: Every reviewer answer is a labelled example for the tagging model; the "All clear" screen shows how many were sent.
 - **Phone first**: On a phone the prototype fills the screen. On desktop it sits in a phone frame next to a short guide.
