@@ -1,6 +1,6 @@
 # SidelineReel: Product Manager Assessment
 
-**Video:** _link goes here_
+**Video:** https://www.loom.com/share/825271d5fc2d462bb471f9c274b04097
 **Prototype (live):** https://overlord-m.github.io/sidelinereel/
 **Prototype source:** https://github.com/overlord-m/sidelinereel (single `index.html`, opens offline too)
 **Candidate:** Anudeep Maity · [Resume](https://drive.google.com/file/d/17-7sdM0Jq_fzdj6u51rVt3Tus7MhcMMO/view) · [Portfolio](https://anudeepmaity.in)
