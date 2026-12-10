@@ -448,7 +448,8 @@
   .page[data-device="desktop"] .screen { border-radius: 14px; }
   .page[data-device="desktop"] .statusbar { display: none; }
   .page[data-device="desktop"] .browserbar { display: flex; }
-  .page:not([data-device="phone"]) { grid-template-columns: 300px auto; gap: 36px; }
+  .page:not([data-device="phone"]) { grid-template-columns: 300px auto; gap: 36px; align-items: start; }
+  .page:not([data-device="phone"]) .phone-wrap { position: sticky; top: 16px; }
   .page:not([data-device="phone"]) .guide h1 { font-size: 46px; }
   .page:not([data-device="phone"]) .guide p.lede { font-size: 14px; }
   .page:not([data-device="phone"]) .steps li { font-size: 13px; padding: 10px 12px; }
