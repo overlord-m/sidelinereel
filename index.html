@@ -544,8 +544,54 @@
     .app-head, .topbar { padding-left: 48px; padding-right: 48px; }
     .pad, .check-grid, .reel-layout { padding-left: 48px; padding-right: 48px; }
     .check-grid { grid-template-columns: 1.55fr 1fr; gap: 28px; }
+    .home-grid .tiles { grid-template-columns: repeat(6, 1fr); }
+    .home-grid .tile .tb { padding: 8px 10px; }
+    .home-grid .tile .tb .ph.sm { display: none; }
     .sheet { left: calc(50% + 132px); }
     .toast { left: calc(50% + 132px); }
+  }
+
+  /* Extra panels that only appear on tablet and desktop */
+  .wide { display: none; }
+  @container (min-width: 700px) {
+    .wide { display: block; }
+    .panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; }
+    .panel-h { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px; }
+    .panel-h b { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-2); }
+    .panel-h span { font-size: 12px; color: var(--muted); }
+    .tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .tile { border-radius: 14px; overflow: hidden; background: #0F1311; border: 1px solid var(--line); }
+    .tile .tth { aspect-ratio: 16 / 9; overflow: hidden; position: relative; }
+    .tile .tth svg { width: 100%; height: 100%; display: block; }
+    .tile .tth .min { position: absolute; left: 8px; top: 8px; font-size: 11px; font-weight: 700; background: rgba(0,0,0,0.6); color: #fff; padding: 3px 7px; border-radius: 999px; }
+    .tile .tb { padding: 10px 12px; display: flex; align-items: center; gap: 10px; }
+    .tile .tb .t { font-size: 14px; font-weight: 700; }
+    .tile .tb .s { font-size: 12px; color: var(--muted); }
+    .tile .tb .s.need { color: #FF8A5B; font-weight: 700; }
+    .tile .tb .s.ok { color: var(--lime); }
+    .tile.cur { border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
+    .home-grid .wide { grid-column: 1 / -1; }
+    .check-media .panel { margin-top: 14px; }
+    .check-media .tiles .tb { padding: 8px 10px; }
+    .pairs .pr { display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: 12px; }
+    .pairs .pr + .pr { margin-top: 4px; }
+    .pairs .pr.on { background: rgba(215,255,58,0.08); outline: 1px solid rgba(215,255,58,0.35); }
+    .pairs .vs { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .pairs .why2 { margin-left: auto; font-size: 12px; color: var(--muted); text-align: right; }
+    .ask .panel { margin-top: 18px; }
+    .timeline { position: relative; height: 54px; margin: 6px 6px 0; }
+    .timeline .line { position: absolute; left: 0; right: 0; top: 22px; height: 4px; border-radius: 2px; background: #232A26; }
+    .timeline .half { position: absolute; left: 50%; top: 14px; height: 20px; width: 1px; background: #3A443E; }
+    .timeline .mk { position: absolute; top: 14px; transform: translateX(-50%); text-align: center; }
+    .timeline .mk i { display: block; width: 20px; height: 20px; border-radius: 50%; background: var(--lime); border: 3px solid #151A17; margin: 0 auto; }
+    .timeline .mk.wait i { background: #3A443E; }
+    .timeline .mk span { display: block; font-size: 11px; color: var(--ink-2); margin-top: 6px; white-space: nowrap; }
+    .timeline .ends { position: absolute; left: 0; right: 0; top: 0; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); }
+    .reel-top .panel { margin-top: 16px; }
+    .season { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    .season div { background: #0F1311; border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
+    .season b { display: block; font-family: "Barlow Condensed", sans-serif; font-size: 34px; line-height: 1; color: #fff; }
+    .season span { font-size: 12px; color: var(--muted); }
   }
 
   .mobile-bar { display: none; }
@@ -930,7 +976,29 @@
           <div class="row"><span class="k">Who can check: Priya (team admin), Coach Daniels. If nobody checks in 12 hours, the club admin gets a reminder.</span></div>
         </div>
         </div>
+        <div class="wide panel">
+          <div class="panel-h"><b>Highlights from this game</b><span>6 of 44 shown · demo data</span></div>
+          <div class="tiles">${gameTiles()}</div>
+        </div>
       </div>`;
+  }
+
+  // Home grid: the three clips that need a check plus three matched with confidence
+  function gameTiles() {
+    const matched = [
+      { event: "Shot on target", minute: "31:05", n: 14, conf: 0.97, img: "clips/shot-14", jersey: "14" },
+      { event: "Tackle won", minute: "44:10", n: 14, conf: 0.95, img: "clips/tackle-14", jersey: "14" },
+      { event: "Breakaway run", minute: "52:30", n: 4, conf: 0.93, img: "clips/breakaway-4", jersey: "4" },
+    ];
+    const items = [...BASE_QUEUE.map(q => ({ ...q, q: true })), ...matched].sort((a, b) => a.minute.localeCompare(b.minute));
+    return items.map(c => {
+      const a = c.q ? S.answers[c.id] : c.n;
+      const status = a === undefined ? `<span class="s need">Needs your check · #${c.cands[0]} or #${c.cands[1]}?</span>`
+        : a === "none" ? `<span class="s">Not our player · left out</span>`
+        : `<span class="s ${c.q ? "ok" : ""}">${esc(byNum(a).name)} · ${c.q ? "confirmed by you" : Math.round(c.conf * 100) + "% sure"}</span>`;
+      return `<div class="tile"><div class="tth">${scene(c.jersey, { img: c.img, defender: false })}<span class="min">${c.minute}</span></div>
+        <div class="tb">${a === undefined || a === "none" ? "" : photo(byNum(a), "ph sm")}<div><div class="t">${c.event}</div>${status}</div></div></div>`;
+    }).join("");
   }
 
   // ---------- Coach: check ----------
@@ -970,6 +1038,14 @@
             <p>${q.reported ? `<b>We tagged this as #${q.read} (${esc(byNum(q.read).name)}).</b> ` : ""}${esc(q.reason)}</p>
           </div>
         </div>
+        <div class="wide panel">
+          <div class="panel-h"><b>Your queue</b><span>${doneCount} of ${total} done · about 15 s each</span></div>
+          <div class="tiles">${S.queue.map(x => {
+            const a = S.answers[x.id];
+            const st = x === q ? '<span class="s ok">Checking now</span>' : a === undefined ? '<span class="s need">Waiting</span>' : `<span class="s">${a === "none" ? "Not our player" : esc(byNum(a).name)}</span>`;
+            return `<div class="tile${x === q ? " cur" : ""}"><div class="tth">${scene(x.jersey, { img: x.img, defender: false })}<span class="min">${x.minute}</span></div><div class="tb"><div><div class="t">${x.event}</div>${st}</div></div></div>`;
+          }).join("")}</div>
+        </div>
         </div>
         <div class="ask">
           <h3>Who is this?</h3>
@@ -977,6 +1053,11 @@
           <div class="alt">
             <button class="btn btn-ghost press" data-act="other">Someone else</button>
             <button class="btn btn-ghost press" data-act="none">Not our player</button>
+          </div>
+          <div class="wide panel pairs">
+            <div class="panel-h"><b>Look-alikes on your roster</b><span>why we ask</span></div>
+            ${[[4, 14, "one digit added"], [1, 11, "one digit added"], [12, 21, "digits swapped"]].map(([a, b, why]) =>
+              `<div class="pr${q.cands.includes(a) && q.cands.includes(b) ? " on" : ""}">${photo(byNum(a), "ph sm")}<span class="vs">vs</span>${photo(byNum(b), "ph sm")}<span class="why2">#${a} / #${b}<br>${why}</span></div>`).join("")}
           </div>
           <p class="deadline">Not sure? Leave it. Clips nobody checks by <b>Sun 5:30 pm</b><br>stay out of every reel, so no kid gets the wrong clip.</p>
         </div>
@@ -1049,6 +1130,24 @@
         <div class="reel-actions">
           <button class="btn btn-lime press" data-act="share">${ICON.share} Share Maya's reel</button>
           <button class="icon-btn press" data-act="save" aria-label="Save to camera roll">${ICON.dl}</button>
+        </div>
+        <div class="wide panel">
+          <div class="panel-h"><b>Maya's game · vs Lakeside FC</b><span>${clips.length} moment${clips.length === 1 ? "" : "s"} in her reel</span></div>
+          <div class="timeline">
+            <div class="ends"><span>Kick-off</span><span>Half-time</span><span>60'</span></div>
+            <div class="line"></div><div class="half"></div>
+            ${PARENT_CLIPS.filter(c => clips.includes(c) || (c.fromQueue && !(c.fromQueue in S.answers))).map(c => {
+              const m = parseInt(c.minute), wait = !clips.includes(c);
+              return `<div class="mk${wait ? " wait" : ""}" style="left:${(m / 60) * 100}%"><i></i><span>${c.minute.split(":")[0]}' ${wait ? "checking" : c.event.split(" ")[0]}</span></div>`;
+            }).join("")}
+          </div>
+        </div>
+        <div class="wide panel">
+          <div class="panel-h"><b>Maya this season</b><span>demo data</span></div>
+          <div class="season">
+            <div><b>6</b><span>games filmed</span></div><div><b>23</b><span>clips in her reels</span></div>
+            <div><b>4</b><span>goals</span></div><div><b>${S.removed.size}</b><span>fixes you sent</span></div>
+          </div>
         </div>
       </div>
       <div class="pad reel-list" style="padding-top:16px">
